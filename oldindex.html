@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
+
+    <!-- Facebook Meta Tags -->
+    <meta property="og:url" content="https://squircle.computer">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SQUIRCLE DOT COMPUTER">
+    <meta property="og:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
+    <meta property="og:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="squircle.computer">
+    <meta property="twitter:url" content="https://squircle.computer">
+    <meta name="twitter:title" content="SQUIRCLE DOT COMPUTER">
+    <meta name="twitter:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
+    <meta name="twitter:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
+
+    <title>Squircle - Rework in Progress</title>
+    <style>
+        @font-face {
+            font-family: basiic;
+            src: url(basiic.ttf);
+        }
+
+        :root {
+            --ctp-base: #1e1e2e;
+            --ctp-text: #cdd6f4;
+            --ctp-subtext1: #bac2de;
+            --ctp-subtext0: #a6adc8;
+            --my-pink: #ff00c5;
+        }
+
+        body {
+            background-color: var(--ctp-base);
+            color: var(--ctp-text);
+            font-family: 'basiic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--my-pink);
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: var(--ctp-subtext1);
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+
+        .links {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .link-item {
+            color: var(--ctp-subtext0);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 10px;
+        }
+
+        .link-item svg {
+            fill: var(--my-pink);
+            transition: transform 0.3s ease;
+        }
+
+        .link-item:hover {
+            color: var(--ctp-text);
+            transform: translateY(-5px);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 197, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 197, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 197, 0); }
+        }
+
+        .btn-old-site {
+            background-color: transparent;
+            color: var(--my-pink);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--my-pink);
+            /* Square button */
+            border-radius: 0; 
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-old-site:hover {
+            background-color: var(--my-pink);
+            color: var(--ctp-base);
+            animation: none;
+            transform: scale(1.1);
+            box-shadow: none;
+        }
+        
+        svg {
+            fill: currentColor;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .links {
+                gap: 1rem;
+            }
+            .link-item {
+                font-size: 1rem;
+            }
+        }
+
+        
+        .slsk-popup {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--ctp-base);
+            border: 2px solid var(--my-pink);
+            padding: 10px;
+            width: auto;
+            min-width: 280px;
+            max-width: 90%;
+            z-index: 1000;
+            text-align: left;
+            transition: top 0.5s ease-out;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 0;
+        }
+
+        .slsk-popup.show {
+            top: 20px;
+        }
+
+        .slsk-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--ctp-surface0);
+            border-radius: 0;
+            object-fit: cover;
+            border: 1px solid var(--my-pink);
+        }
+
+        .slsk-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slsk-user-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slsk-username {
+            color: var(--my-pink);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .slsk-status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #a6e3a1; 
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .slsk-help-link {
+            font-size: 0.7rem;
+            color: var(--ctp-subtext0);
+            text-decoration: none;
+            margin-left: auto;
+            padding-left: 10px;
+            text-align: right;
+            max-width: 60px;
+            line-height: 1.2;
+        }
+        
+        .slsk-help-link:hover {
+            text-decoration: underline;
+            color: var(--ctp-text);
+        }
+
+        .slsk-details {
+            font-size: 0.8rem;
+            color: var(--ctp-subtext0);
+        }
+
+        .slsk-link {
+            font-size: 0.8rem;
+            color: var(--ctp-text);
+            text-decoration: none;
+            margin-top: 2px;
+        }
+        
+        .slsk-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div id="slskPopup" class="slsk-popup">
+        <img src="profile.jpeg" alt="Profile" class="slsk-img">
+        
+        <div class="slsk-info">
+            <div class="slsk-user-row">
+                <span class="slsk-username">squircle</span>
+                <span class="slsk-status-dot" title="Online"></span>
+            </div>
+            <div class="slsk-details">FLAC, CD RIPs, 24/7</div>
+            <a href="slsk://squircle" class="slsk-link">Add me on Soulseek ➜</a>
+        </div>
+        <a href="https://en.wikipedia.org/wiki/Soulseek" target="_blank" class="slsk-help-link">What is Soulseek?</a>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById('slskPopup').classList.add('show');
+        }, 1000);
+    </script>
+
+    <h1>Goodbye 😔</h1>
+<p>
+  V2 is under construction, big changes are coming.<br>
+  You can still access the old website below. (Images may not load, thx Catbox.)
+</p>
+
+    <div class="links">
+        <a href="https://bsky.app/profile/squircle.computer" class="link-item" target="_blank">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 11.3884C11.0942 9.62673 8.62833 6.34423 6.335 4.7259C4.13833 3.17506 3.30083 3.4434 2.75167 3.69256C2.11583 3.9784 2 4.95506 2 5.52839C2 6.10339 2.315 10.2367 2.52 10.9276C3.19917 13.2076 5.61417 13.9776 7.83917 13.7309C4.57917 14.2142 1.68333 15.4017 5.48083 19.6292C9.65833 23.9542 11.2058 18.7017 12 16.0392C12.7942 18.7017 13.7083 23.7651 18.4442 19.6292C22 16.0392 19.4208 14.2142 16.1608 13.7309C18.3858 13.9784 20.8008 13.2076 21.48 10.9276C21.685 10.2376 22 6.10256 22 5.52923C22 4.95423 21.8842 3.97839 21.2483 3.6909C20.6992 3.44256 19.8617 3.17423 17.665 4.72423C15.3717 6.34506 12.9058 9.62756 12 11.3884Z"/></svg>
+            <span>BlueSky</span>
+        </a>
+        <a href="https://en.pronouns.page/@Squircle_" class="link-item" target="_blank">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>
+            <span>Pronouns</span>
+        </a>
+        <a href="https://matrix.to/#/@me:squircle.computer" class="link-item" target="_blank">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0.844 0.735v30.531h2.197v0.735h-3.041v-32h3.041v0.735zM10.235 10.412v1.547h0.041c0.412-0.595 0.912-1.047 1.489-1.371 0.579-0.323 1.251-0.484 2-0.484 0.719 0 1.38 0.141 1.975 0.417 0.599 0.281 1.047 0.776 1.359 1.479 0.339-0.5 0.803-0.943 1.38-1.323 0.579-0.38 1.267-0.573 2.063-0.573 0.604 0 1.161 0.073 1.677 0.224 0.521 0.145 0.959 0.38 1.328 0.703 0.365 0.329 0.651 0.751 0.86 1.272 0.203 0.52 0.307 1.151 0.307 1.891v7.635h-3.129v-6.468c0-0.381-0.016-0.745-0.048-1.084-0.020-0.307-0.099-0.604-0.239-0.88-0.131-0.251-0.333-0.459-0.584-0.593-0.255-0.152-0.609-0.224-1.047-0.224-0.443 0-0.797 0.083-1.068 0.249-0.265 0.167-0.489 0.396-0.64 0.667-0.161 0.287-0.265 0.604-0.308 0.927-0.052 0.349-0.077 0.699-0.083 1.048v6.359h-3.131v-6.401c0-0.339-0.005-0.672-0.025-1-0.011-0.317-0.073-0.624-0.193-0.916-0.104-0.281-0.301-0.516-0.552-0.672-0.255-0.167-0.636-0.255-1.136-0.255-0.151 0-0.348 0.031-0.588 0.099-0.24 0.067-0.479 0.192-0.703 0.375-0.229 0.188-0.428 0.453-0.589 0.797-0.161 0.343-0.239 0.796-0.239 1.359v6.62h-3.131v-11.421zM31.156 31.265v-30.531h-2.197v-0.735h3.041v32h-3.041v-0.735z"></path></svg>
+            <span>Matrix</span>
+        </a>
+        <a href="mailto:root@squircle.computer" class="link-item">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>Mail</span>
+        </a>
+        <a href="https://github.com/SquircleUnderscore" class="link-item" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <span>GitHub</span>
+        </a>
+    </div>
+
+    <a href="old_index.html" class="btn-old-site">Old Website</a>
+</body>
+</html>
