@@ -25,6 +25,10 @@
         .c-nameLabel - The <label> for the name field
         .c-nameInput - The <input> for the name field
 
+        #c_frameWrapper - The wrapper <div> for the comment frame field
+        .c-commentFrameLabel - The <label> for the comment frame field
+        .c-commentFrameInput - The comment frame <select>
+
         #c_websiteWrapper - The wrapper <div> for the website field
         .c-websiteLabel - The <label> for the website field
         .c-websiteInput - The <input> for the website field
@@ -121,6 +125,7 @@
     max-width: 900px;
     resize: none;
 }
+.c-textInput[class*="c-frame-"] {box-sizing: border-box;}
 #c_submitButton {display: block;}
 #c_replyingText {color: #5E2C49;}
 
@@ -142,6 +147,42 @@
     border-radius: 0px;
 }
 .c-reply:last-child {margin-bottom: 0;}
+
+.c-frame-frog {
+    border: 22px solid transparent;
+    border-image: url("assets/comment-borders/frog-frame.gif") 22 round;
+    background-clip: padding-box;
+}
+.c-frame-lemon {
+    border: 20px solid transparent;
+    border-image: url("assets/comment-borders/lemon-frame.gif") 20 round;
+    background-clip: padding-box;
+}
+.c-frame-apple {
+    border: 20px solid transparent;
+    border-image: url("assets/comment-borders/apple-frame.gif") 20 round;
+    background-clip: padding-box;
+}
+.c-frame-bear {
+    border: 20px solid transparent;
+    border-image: url("assets/comment-borders/bear-frame.gif") 20 round;
+    background-clip: padding-box;
+}
+.c-frame-lace-bear {
+    border: 20px solid transparent;
+    border-image: url("assets/comment-borders/lace-bear-frame.gif") 20 round;
+    background-clip: padding-box;
+}
+.c-frame-star-bear {
+    border: 20px solid transparent;
+    border-image: url("assets/comment-borders/star-bear-frame.gif") 20 round;
+    background-clip: padding-box;
+}
+.c-frame-quagsire {
+    border: 21px solid transparent;
+    border-image: url("assets/comment-borders/quagsire-frame.gif") 21 round;
+    background-clip: padding-box;
+}
 
 .c-name {
     display: inline-block;

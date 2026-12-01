@@ -22,10 +22,24 @@ const s_stylePath = 'comment-widget-pink.css';
 const s_formId = '1FAIpQLSfgzUFcmVRrZKU6e046HN6S_k1W3BFXQf6DPNq9ygs9r9hdOA';
 const s_nameId = '1848954877';
 const s_websiteId = '251831634';
+const s_commentFrameId = '1162163039';
 const s_textId = '1838645266';
 const s_pageId = '1052785667';
 const s_replyId = '1190940416';
 const s_sheetId = '1zKJmcAodWjYHWAMKsAWRTTCbf4C0pJOOQWvSB1UNxpM';
+
+const s_commentFrames = {
+    'No frame': '',
+    Frog: 'frog',
+    Lemon: 'lemon',
+    Apple: 'apple',
+    Bear: 'bear',
+    'Lace bear': 'lace-bear',
+    'Star bear': 'star-bear',
+    Quagsire: 'quagsire'
+};
+const s_decorativeCommentFrames = Object.keys(s_commentFrames).filter(frame => s_commentFrames[frame]);
+const s_defaultCommentFrame = s_decorativeCommentFrames[Math.floor(Math.random() * s_decorativeCommentFrames.length)];
 
 // The values below are necessary for accurate timestamps, I've filled it in with EST as an example
 const s_timezone = +2; // Your personal timezone (Example: UTC-5:00 is -5 here, UTC+10:30 would be 10.5)
@@ -55,6 +69,7 @@ const s_filteredWords = [ // Add words to filter by putting them in quotes and s
 const s_widgetTitle = 'Guestbook! <img src="assets/images/rt3em8.gif" height="11">';
 const s_nameFieldLabel = 'Name';
 const s_websiteFieldLabel = 'Website (Optional)';
+const s_commentFrameFieldLabel = 'Border';
 const s_textFieldLabel = '';
 const s_submitButtonLabel = 'Submit';
 const s_loadingText = 'Loading comments...';
@@ -103,6 +118,20 @@ const v_formHtml = `
         <input class="c-input c-websiteInput" name="entry.${s_websiteId}" id="entry.${s_websiteId}" type="url" pattern="https://.*">
     </div>
 
+    <div id="c_frameWrapper" class="c-inputWrapper">
+        <label class="c-label c-commentFrameLabel" for="entry.${s_commentFrameId}">${s_commentFrameFieldLabel}</label>
+        <select class="c-input c-commentFrameInput" name="entry.${s_commentFrameId}" id="entry.${s_commentFrameId}">
+            <option value="No frame">No frame</option>
+            <option value="Frog">Frog</option>
+            <option value="Lemon">Lemon</option>
+            <option value="Apple">Apple</option>
+            <option value="Bear">Bear</option>
+            <option value="Lace bear">Lace bear</option>
+            <option value="Star bear">Star bear</option>
+            <option value="Quagsire">Quagsire</option>
+        </select>
+    </div>
+
     <div id="c_textWrapper" class="c-inputWrapper">
         <label class="c-label c-textLabel" for="entry.${s_textId}">${s_textFieldLabel}</label>
         <textarea class="c-input c-textInput" name="entry.${s_textId}" id="entry.${s_textId}" rows="4" cols="50"  maxlength="${s_maxLength}" required></textarea>
@@ -116,6 +145,28 @@ document.getElementById('c_widget').innerHTML = v_mainHtml;
 const c_form = document.getElementById('c_form');
 if (s_commentsOpen) {c_form.innerHTML = v_formHtml} 
 else {c_form.innerHTML = s_closedCommentsText}
+
+const c_commentFrameInput = document.getElementById(`entry.${s_commentFrameId}`);
+const c_textInput = document.getElementById(`entry.${s_textId}`);
+function getCommentFrame(value) {
+    return Object.prototype.hasOwnProperty.call(s_commentFrames, value) ? s_commentFrames[value] : '';
+}
+function setCommentFrame(element, value) {
+    const frameClasses = Object.values(s_commentFrames).filter(Boolean).map(frame => `c-frame-${frame}`);
+    element.classList.remove(...frameClasses);
+
+    const frame = getCommentFrame(value);
+    if (frame) {element.classList.add(`c-frame-${frame}`)}
+}
+function updateFramePreview() {
+    if (!c_commentFrameInput || !c_textInput) {return}
+    setCommentFrame(c_textInput, c_commentFrameInput.value);
+}
+if (s_commentsOpen && c_commentFrameInput) {
+    c_commentFrameInput.addEventListener('change', updateFramePreview);
+    c_commentFrameInput.value = s_defaultCommentFrame;
+    updateFramePreview();
+}
 
 // Initialize misc things
 const c_container = document.getElementById('c_container');
@@ -185,7 +236,9 @@ function getComments() {
     if (s_commentsOpen) {
         document.getElementById(`entry.${s_nameId}`).value = '';
         document.getElementById(`entry.${s_websiteId}`).value = '';
+        document.getElementById(`entry.${s_commentFrameId}`).value = s_defaultCommentFrame;
         document.getElementById(`entry.${s_textId}`).value = '';
+        updateFramePreview();
     }
 
     // Get the data
@@ -293,6 +346,7 @@ function displayComments(comments) {
         if (i >= v_commentMin && i < v_commentMax) {comment.style.display = 'block'}
 
         comment.className = 'c-comment';
+        applyCommentAppearance(comment, comments[i]);
         c_container.appendChild(comment);
         a_commentDivs.push(document.getElementById(comment.id)); // Add to array for use later
     }
@@ -313,6 +367,7 @@ function displayComments(comments) {
             parentDiv.appendChild(container);
         } else {container = document.getElementById(parentId + '-replies')}
         reply.className = 'c-reply';
+        applyCommentAppearance(reply, replies[i]);
         container.appendChild(reply);
     }
 
@@ -401,6 +456,10 @@ function createComment(data) {
     comment.appendChild(text);
     
     return comment;
+}
+
+function applyCommentAppearance(comment, data) {
+    setCommentFrame(comment, data['Comment frame']);
 }
 
 // Makes the Google Sheet timestamp usable

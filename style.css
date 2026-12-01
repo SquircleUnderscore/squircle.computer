@@ -108,6 +108,38 @@ body {
   background-image: url("4.png");
 }
 
+.menu a {
+  border: 1px solid #fff;
+  height: 32px;
+  line-height: 30px;
+  width: 100%;
+  display: inline-block;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  text-align: center;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.menu a:last-child {
+  margin-bottom: 0;
+}
+
+.menu a:before {
+  content: " ";
+  display: inline-block;
+  height: 28px;
+  width: 30px;
+  background: #ff00c5;
+  border: 2px solid #fff;
+  position: absolute;
+  left: -1px;
+  top: -1px;
+}
+
+
 .friends {
   display: inline-block;
   vertical-align: top;
@@ -215,32 +247,6 @@ body {
   color: #fff;
   margin: auto;
   margin-top: 22px;
-}
-
-.menu a {
-  border: 1px solid #fff;
-  height: 32px;
-  line-height: 30px;
-  width: 100%;
-  display: inline-block;
-  color: inherit;
-  text-decoration: none;
-  background: #fff;
-  text-align: center;
-  position: relative;
-  margin-bottom: 12px;
-}
-
-.menu a:before {
-  content: " ";
-  display: inline-block;
-  height: 30px;
-  width: 30px;
-  background: #000;
-  border: 2px solid #fff;
-  position: absolute;
-  left: -1px;
-  top: -1px;
 }
 
 .pp {
@@ -776,31 +782,31 @@ video#bg-video {
 }
 
 
-    #side-window {
-      position: fixed;
-      top: 20px;
-left: -369px; /* Cache complètement la fenêtre */
-      width: 369px;
-      height: calc(100% - 40px);
-      background-color: #fff;
-      border: 1px solid #ff00c5;
+  #side-window {
+    position: fixed;
+    top: 20px;
+    left: -369px; /* Cache complètement la fenêtre */
+    width: 369px;
+    height: calc(100% - 40px);
+    background-color: #fff;
+    border: 1px solid #ff00c5;
 
-      transition: left 0.3s ease-in-out;
-      padding: 20px;
-      box-sizing: border-box;
-      z-index: 1000;
-      border-radius: 0px;
+    transition: left 0.3s ease-in-out;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+    border-radius: 0px;
 
-  overflow-y: auto;
+overflow-y: auto;
 
-    }
-
-
+  }
 
 
-    #side-window.open {
-      left: 20px;
-    }
+
+
+  #side-window.open {
+    left: 20px;
+  }
 
 #server-status {
   position: fixed;

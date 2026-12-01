@@ -9,7 +9,8 @@
 
 
 
-<style>	body {
+<style>	
+body {
 	background-image: url('sakura.gif');
       background-attachment: fixed;
     overflow-x: hidden;
@@ -26,19 +27,18 @@
     }
 }
 
-
-
 </style>
 
-<>
 
 
-  <script type="text/javascript">
+
+
+<script type="text/javascript">
     // <![CDATA[
     var colours=new Array('#f00', '#f06', '#f0f', '#f6f', '#f39', '#f9c'); // colours of the hearts
     var minisize=16; // smallest size of hearts in pixels
     var maxisize=28; // biggest size of hearts in pixels
-    var hearts=20; // maximum number of hearts on screen
+    var hearts=66; // maximum number of hearts on screen
     var over_or_under="over"; // set to "over" for hearts to always be on top, or "under" to allow them to float behind other objects
     
     /*****************************
@@ -58,31 +58,26 @@
     var herzs=new Array();
     var kiss=false;
     
-    if (typeof('addRVLoadEvent')!='function') function addRVLoadEvent(funky) {
-      var oldonload=window.onload;
-      if (typeof(oldonload)!='function') window.onload=funky;
-      else window.onload=function() {
-        if (oldonload) oldonload();
-        funky();
-      }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mwah, { once: true });
+    } else {
+      mwah();
     }
-    
-    addRVLoadEvent(mwah);
     
     function mwah() { if (document.getElementById) {
       var i, heart;
       for (i=0; i<hearts; i++) {
         heart=createDiv("auto", "auto");
         heart.style.visibility="hidden";
-      heart.style.zIndex=(over_or_under=="over")?"1001":"0";
+        heart.style.zIndex=(over_or_under=="over")?"1001":"0";
         heart.style.color=colours[i%colours.length];
-      heart.style.pointerEvents="none";
+        heart.style.pointerEvents="none";
         if (navigator.appName=="Microsoft Internet Explorer") heart.style.filter="alpha(opacity=75)";
         else heart.style.opacity=0.75;
         heart.appendChild(document.createTextNode(String.fromCharCode(9829)));
         document.body.appendChild(heart);
         herz[i]=heart;
-      herzy[i]=false;
+        herzy[i]=false;
       }
       set_scroll();
       set_width();
@@ -95,11 +90,11 @@
         ox=x;
         oy=y;
         for (c=0; c<hearts; c++) if (herzy[c]===false) {
-        herz[c].firstChild.nodeValue=String.fromCharCode(9829);
+          herz[c].firstChild.nodeValue=String.fromCharCode(9829);
           herz[c].style.left=(herzx[c]=x-minisize/2)+"px";
           herz[c].style.top=(herzy[c]=y-minisize)+"px";
           herz[c].style.fontSize=minisize+"px";
-        herz[c].style.fontWeight='normal';
+          herz[c].style.fontWeight='normal';
           herz[c].style.visibility='visible';
           herzs[c]=minisize;
           break;
@@ -254,16 +249,11 @@
     ****************************/
     var rainbow, raintxt, raincnt=0;
     
-    function addLoadEvent(funky) {
-      var oldonload=window.onload;
-      if (typeof(oldonload)!='function') window.onload=funky;
-      else window.onload=function() {
-        if (oldonload) oldonload();
-        funky();
-      }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", regenbogen, { once: true });
+    } else {
+      regenbogen();
     }
-    
-    addLoadEvent(regenbogen);
     
     function regenbogen() { if (document.getElementById) {
       var i, rainbeau;
@@ -329,12 +319,74 @@ body:before {
 </head>
 
 <body>
-<button id="open-btn"  onclick="loadImages()">☰</button>
+<button id="open-btn">☰</button>
 <div id="side-window">
   <h1>Silly windows</h1>
   
   <div id="image-container" style="justify-content:center;flex-direction:row;flex-wrap:wrap; display:flex; flex-wrap:wrap; gap:3px; margin-top:3px;">
-    <!-- Les images seront insérées ici dynamiquement -->
+    <img src="assets/images/mvu638.webp" alt="">
+    <img src="assets/images/trfufv.webp" alt="">
+    <img src="assets/images/5fyc69.gif" alt="">
+    <img src="assets/images/nsj31l.png" alt="">
+    <img src="assets/images/1aqwqr.gif" alt="">
+    <img src="assets/images/oivw5v.webp" alt="">
+    <img src="assets/images/4yvi00.webp" alt="">
+    <img src="assets/images/fwsvfa.jpg" alt="">
+    <img src="assets/images/p68a3c.gif" alt="">
+    <img src="assets/images/7s08jd.webp" alt="">
+    <img src="assets/images/drekp6.gif" alt="">
+    <img src="assets/images/0sc2pe.gif" alt="">
+    <img src="assets/images/pyl290.webp" alt="">
+    <img src="assets/images/qc8yjq.png" alt="">
+    <img src="assets/images/o7qf7b.webp" alt="">
+    <img src="assets/images/hvl579.gif" alt="">
+    <img src="assets/images/hyzxja.webp" alt="">
+    <img src="assets/images/b3ox7y.png" alt="">
+    <img src="assets/images/cujc6q.png" alt="">
+    <img src="assets/images/xz5b44.png" alt="">
+    <img src="assets/images/e3z9z9.gif" alt="">
+    <img src="assets/images/8q8e88.gif" alt="">
+    <img src="assets/images/kkrkkx.webp" alt="">
+    <img src="assets/images/joplau.png" alt="">
+    <img src="assets/images/ttqlx4.png" alt="">
+    <img src="assets/images/zdi0w7.png" alt="">
+    <img src="assets/images/4tgosx.png" alt="">
+    <img src="assets/images/v7iufo.webp" alt="">
+    <img src="assets/images/ujdjir.gif" alt="">
+    <img src="assets/images/1ckfmr.webp" alt="">
+    <img src="assets/images/9hd5hr.webp" alt="">
+    <img src="assets/images/q3h0hm.webp" alt="">
+    <img src="assets/images/th9xz7.webp" alt="">
+    <img src="assets/images/9hxhju.jpg" alt="">
+    <img src="assets/images/y1qe2o.webp" alt="">
+    <img src="assets/images/rcmbmd.gifv" alt="">
+    <img src="assets/images/2kkjz6.gif" alt="">
+    <img src="assets/images/sfvu7a.gif" alt="">
+    <img src="assets/images/5hzlga.webp" alt="">
+    <img src="assets/images/v08im8.jpg" alt="">
+    <img src="assets/images/bkuhk2.webp" alt="">
+    <img src="assets/images/l328mb.gif" alt="">
+    <img src="assets/images/zgtqo2.jpg" alt="">
+    <img src="assets/images/3wil84.webp" alt="">
+    <img src="assets/images/k1bjav.png" alt="">
+    <img src="assets/images/20csix.png" alt="">
+    <img src="assets/images/wo84z6.webp" alt="">
+    <img src="assets/images/3boloc.png" alt="">
+    <img src="assets/images/y72wd9.png" alt="">
+    <img src="assets/images/ezbesd.gif" alt="">
+    <img src="assets/images/9cdoqy.webp" alt="">
+    <img src="assets/images/tvsgkx.png" alt="">
+    <img src="assets/images/y5ytl1.gif" alt="">
+    <img src="assets/images/3wkeuz.webp" alt="">
+    <img src="assets/images/ed2r1e.webp" alt="">
+    <img src="assets/images/d88239.png" alt="">
+    <img src="assets/images/hvtkvx.gif" alt="">
+    <img src="assets/images/853dir.pnj" alt="">
+    <img src="assets/images/7okk8s.pnj" alt="">
+    <img src="assets/images/qtd0jl.png" alt="">
+    <img src="assets/images/jtfnei.gif" alt="">
+    <img src="assets/images/c8l7ns.png" alt="">
+    <img src="assets/images/v07yau.webp" alt="">
   </div>
 </div>
 
@@ -468,12 +520,12 @@ body:before {
         <iframe src="https://free.timeanddate.com/clock/i9sz92qt/n195/fn8/pl35/pr20/tt0/tw0/tm1/ts1/tb4" frameborder="0" width="141" height="33"></iframe>
 
 
-				<p><b>name:</b> squircle <br>
-				  <b>age:</b> <span id="age"></span><br>
-          <b>languages: </b> fr, en<br>
-          <b>pronouns:</b> any<br>
-          <b>location:</b> europe, paris<br>
-          <b>timezone:</b> GMT+1<br>
+				<p><b>Pseudo:</b> squircle <br>
+				  <b>Age:</b> <span id="age"></span><br>
+          <b>Languages: </b> fr, en<br>
+          <b>Pronouns:</b> any<br>
+          <b>Location:</b> europe, paris<br>
+          <b>Timezone:</b> GMT+1<br>
         </p>
         <p style="font-size: 15px; text-align: center; margin-bottom: 6px;">
           Welcome at board visitor number:
@@ -497,11 +549,12 @@ body:before {
 
         <div id="slideshow" style="text-align: center;">
           <img src="/cat/qb9pYzX.png" class="active" style="text-align: center;">
-          <img src="/cat/d7mJF4W.png" style="text-align: center;">
-          <img src="/cat/7FieAqK.png" style="text-align: center;">
           <img src="/cat/ExZ9JCk.png" style="text-align: center;">
           <img src="/cat/jgeciGJ.png" style="text-align: center;">
-          <img src="/cat/vfvF2Nu.png" style="text-align: center;">
+          <img src="/cat/WFpPzZn.png" style="text-align: center;">
+          <img src="/cat/4DlYPIa.png" style="text-align: center;">
+          <img src="/cat/MQadkUW.png" style="text-align: center;">
+          <img src="/cat/QRVupBA.png" style="text-align: center;">
         </div>
 
         <br><br>
@@ -536,14 +589,6 @@ body:before {
 
 
 
-<div id="server-status" class="offline">
-  <span><span class="label">Temp:</span><span id="status-temp">...</span></span>
-  <span><span class="label">CPU:</span><span id="status-cpu">...</span></span>
-  <span><span class="label">RAM:</span><span id="status-ram">...</span></span>
-  <span><span class="label">Update:</span><span id="status-ping">...</span></span>
-</div>
-
-
 <div class="win7" style="position: fixed; 
             top: 15%;  
             left: 32px;
@@ -575,7 +620,7 @@ body:before {
 </video>
 <div id="content">
 
-<div class="pop" style="text-align: center; margin: 0 auto; font-family: sans-serif; font-size: 15px; font-weight: bold; color: #FF00C5; margin-top: 18px;">↑ ↑ ↓ ↓ ← → ← → b a</div>
+<div style="text-align: center; margin: 0 auto; font-family: sans-serif; font-size: 15px; font-weight: bold; color: #FF00C5; margin-top: 18px;">↑ ↑ ↓ ↓ ← → ← → b a</div>
 
 
 
@@ -696,16 +741,6 @@ function copyEmbed2() {
 
 <script src="https://cdn.rawgit.com/MachinisteWeb/konami-code-js/master/src/konami-code.js"></script>
 
-<script>
-const myPopup = new Popup({
-  id: "old",
-  title: "V2 is under construction",
-  content: `
-    Lot of things are broken like guestbook, some images, and the free draw page.
-  `,
-  showImmediately: true
-});
-</script>
 
 <script>
   const bg = document.getElementById('background');
@@ -813,155 +848,7 @@ document.getElementById("teleport-style").textContent = keyframes;
   </script>
 
 
-<script>
-  function loadImages() {
-    const urls = [
-      "assets/images/mvu638.webp",
-      "assets/images/trfufv.webp",
-      "assets/images/5fyc69.gif",
-      "assets/images/nsj31l.png",
-      "assets/images/1aqwqr.gif",
-      "assets/images/oivw5v.webp",
-      "assets/images/4yvi00.webp",
-      "assets/images/fwsvfa.jpg",
-      "assets/images/p68a3c.gif",
-      "assets/images/7s08jd.webp",
-      "assets/images/drekp6.gif",
-      "assets/images/0sc2pe.gif",
-      "assets/images/pyl290.webp",
-      "assets/images/qc8yjq.png",
-      "assets/images/o7qf7b.webp",
-      "assets/images/hvl579.gif",
-      "assets/images/hyzxja.webp",
-      "assets/images/b3ox7y.png",
-      "assets/images/cujc6q.png",
-      "assets/images/xz5b44.png",
-      "assets/images/e3z9z9.gif",
-      "assets/images/8q8e88.gif",
-      "assets/images/kkrkkx.webp",
-      "assets/images/joplau.png",
-      "assets/images/ttqlx4.png",
-      "assets/images/zdi0w7.png",
-      "assets/images/4tgosx.png",
-      "assets/images/v7iufo.webp",
-      "assets/images/ujdjir.gif",
-      "assets/images/1ckfmr.webp",
-      "assets/images/9hd5hr.webp",
-      "assets/images/q3h0hm.webp",
-      "assets/images/th9xz7.webp",
-      "assets/images/9hxhju.jpg",
-      "assets/images/y1qe2o.webp",
-      "assets/images/rcmbmd.gifv",
-      "assets/images/2kkjz6.gif",
-      "assets/images/sfvu7a.gif",
-      "assets/images/5hzlga.webp",
-      "assets/images/v08im8.jpg",
-      "assets/images/bkuhk2.webp",
-      "assets/images/l328mb.gif",
-      "assets/images/zgtqo2.jpg",
-      "assets/images/3wil84.webp",
-      "assets/images/k1bjav.png",
-      "assets/images/20csix.png",
-      "assets/images/wo84z6.webp",
-      "assets/images/3boloc.png",
-      "assets/images/y72wd9.png",
-      "assets/images/ezbesd.gif",
-      "assets/images/9cdoqy.webp",
-      "assets/images/tvsgkx.png",
-      "assets/images/y5ytl1.gif",
-      "assets/images/3wkeuz.webp",
-      "assets/images/ed2r1e.webp",
-      "assets/images/d88239.png",
-      "assets/images/hvtkvx.gif",
-      "assets/images/853dir.pnj",
-      "assets/images/7okk8s.pnj",
-      "assets/images/qtd0jl.png",
-      "assets/images/jtfnei.gif",
-      "assets/images/c8l7ns.png",
-      "assets/images/v07yau.webp",
 
-    ];
-
- const container = document.getElementById("image-container");
-    container.innerHTML = "";
-
-    let index = 0;
-
-    function loadNext() {
-      if (index >= urls.length) return;
-
-      const img = new Image();
-      img.src = urls[index];
-      img.style.maxWidth = "150px";
-      img.style.height = "auto";
-
-      img.onload = () => {
-        container.appendChild(img);
-        index++;
-        setTimeout(loadNext, 0); // 4 secondes après chargement
-      };
-
-      img.onerror = () => {
-        console.warn("Erreur de chargement : " + urls[index]);
-        index++;
-        setTimeout(loadNext, 0,500); // Continue même si erreur
-      };
-    }
-
-    loadNext();
-  }
-</script>
-
-<script>
-const url = "https://drive.squircle.computer/public/temp.json";
-
-
-
-function formatAgo(seconds) {
-  if (seconds < 60) return `${seconds}s ago`;
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  return `${hours}h ago`;
-}
-
-function updateServerStatus() {
-  fetch(url)
-    .then(res => {
-      if (!res.ok) throw new Error("Fetch failed");
-      return res.json();
-    })
-    .then(data => {
-      const now = Math.floor(Date.now() / 1000);
-      const delay = now - data.time;
-
-      const temp = data.temp !== undefined ? `${data.temp}°C` : "-";
-      const cpu = data.cpu !== undefined ? `${data.cpu}%` : "-";
-      const ram = data.ram !== undefined ? `${data.ram}%` : "-";
-      const lastPing = formatAgo(delay);
-
-      const statusDiv = document.getElementById("server-status");
-      statusDiv.className = delay < 960 ? "online" : "offline";
-
-      document.getElementById("status-temp").textContent = temp;
-      document.getElementById("status-cpu").textContent = cpu;
-      document.getElementById("status-ram").textContent = ram;
-      document.getElementById("status-ping").textContent = lastPing;
-    })
-    .catch(() => {
-      const statusDiv = document.getElementById("server-status");
-      statusDiv.className = "offline";
-
-      document.getElementById("status-temp").textContent = "Failed to fetch";
-      document.getElementById("status-cpu").textContent = "server offline";
-      document.getElementById("status-ram").textContent = "Failed to fetch";
-      document.getElementById("status-ping").textContent = "server offline";
-    });
-}
-
-updateServerStatus();
-setInterval(updateServerStatus, 30000);
-</script>
 
 
 
