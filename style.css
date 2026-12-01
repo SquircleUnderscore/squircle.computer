@@ -451,6 +451,20 @@ hr.lool {
   animation: bounceIn 0.6s ease;
 }
 
+.win7 [role="tooltip"].is-top.is-right.contact-tooltip {
+  max-width: 400px;
+  font-size: 12px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  left: 110px;
+  top: 18px;
+}
+
+.win7 [role="tooltip"].contact-tooltip a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 @keyframes bounceIn {
   0% {
     opacity: 0;
