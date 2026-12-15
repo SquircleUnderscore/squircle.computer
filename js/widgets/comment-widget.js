@@ -28,8 +28,23 @@ const s_pageId = '1052785667';
 const s_replyId = '1190940416';
 const s_sheetId = '1zKJmcAodWjYHWAMKsAWRTTCbf4C0pJOOQWvSB1UNxpM';
 
-// Keep legacy page path '/01home.html' so existing Google Sheet guestbook comments still match after moving home.html to pages/
-const s_pagePathOverride = '/01home.html';
+// Canonical page path saved for new comments, plus accepted legacy/current aliases when reading the Google Sheet
+const s_pagePathOverride = '/01home';
+const s_acceptedPagePaths = new Set(['01home', '01 home', 'pages/home']);
+
+function normalizePagePath(path) {
+    return String(path || '')
+        .trim()
+        .replace(/^\/+|\/+$/g, '')
+        .replace(/\.html$/i, '')
+        .toLowerCase();
+}
+
+function matchesGuestbookPage(sheetPageValue) {
+    const normalized = normalizePagePath(sheetPageValue);
+    if (s_acceptedPagePaths.has(normalized)) {return true}
+    return normalized.endsWith('/01home') || normalized.endsWith('/pages/home') || sheetPageValue == v_pagePath;
+}
 
 const s_commentFrames = {
     'No frame': '',
@@ -246,7 +261,7 @@ function getComments() {
                 if (!json.table.rows[r].c[pageIdx]) {val1 = ''}
                 else {val1 = json.table.rows[r].c[pageIdx].v}
 
-                if (val1 == v_pagePath) {
+                if (matchesGuestbookPage(val1)) {
                     const comment = {};
                     for (let c = 0; c < json.table.cols.length; c++) {
                         let val2;
