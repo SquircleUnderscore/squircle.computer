@@ -1,0 +1,171 @@
+/* Shared custom cursor for subpages */
+body.custom-cursor {
+  cursor:
+    url("data:image/x-icon;base64,AAACAAEAICAAAAMAAwCoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAJ3r2x/969sf/evbH/////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADevbH/3r2x////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf/evbH/////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA3r2x/969sf8AAAAAAAAAAAAAAAAAAAAAAAAAAN69sf/evbH/3r2x////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAA3r2x/969sf/evbH/3r2x/969sf/evbH/AAAAAAAAAADevbH/3r2x/969sf//////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF3r2x/969sf/evbH/3r2x///////evbH/3r2x/969sf/evbH/3r2x/969sf/evbH/////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAd69sf/evbH/3r2x////////////////////////////3r2x/969sf/evbH/3r2x////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAE3r2x/969sf//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAN69sf/evbH///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAA3r2x/969sf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////969sf/evbH////////////////////////////////////////////////////////////SuPX/0rj1/9K49f/////////////////////////////////////////////////////////////////////////////////evbH/3r2x/969sf///////////////////////////9K49f/cwvz/3ML8////////////0rj1/9G48v/OtO3/3ML8////////////////////////////////////////////////////////////////////////////3r2x/969sf/evbH/3r2x////////////////////////////3ML8/9zC/P/21Pr////////////SuPX/zrTt/8607f/OtO3//////////////////////////////////////////////////////////////////////969sf/evbH/AAAAAN69sf/evbH////////////////////////////cwvz/9tT6//bU+v///////////8607f/OtO3/zrTt/8607f/cwvz////////////////////////////////////////////////////////////evbH/3r2x/wAAAAAAAAAA3r2x/969sf//////////////////////////////////////////////////////3ML8/8607f/WvPX/1rz1/9a89f/cwvz//////////////////////////////////////////////////////969sf8AAAAAAAAAAAAAAADevbH/3r2x/969sf//////////////////////////////////////////////////////1rz1/9a89f/WvPX/3ML8/9zC/P/21Pr////////////////////////////////////////////evbH/3r2x/wAAAAAAAAAAAAAABAAAAADevbH/3r2x///////////////////////////////////////////////////////WvPX/1rz1/9zC/P/cwvz/9tT6//bU+v/21Pr/9tT6//bU+v//////////////////////3r2x/969sf8AAAAAAAAAAAAAAAAAAAABAAAAAN69sf/evbH/3r2x/969sf/evbH//////////////////////////////////////9a89f/cwvz/3ML8//bU+v/1z/r/9c/6//bU+v/21Pr/9tT6/////////////////969sf/evbH/AAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAN69sf/evbH/3r2x/////////////////////////////////////////////////9zC/P/21Pr/9tT6//XP+v/21Pr/9tT6//bU+v/21Pr/////////////////3r2x/969sf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf////////////////////////////////////////////////////////////bU+v/21Pr/+NL8//bU+v/21Pr/9tT6//bU+v/////////////////evbH/3r2x/969sf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADevbH/3r2x////////////////////////////////////////////////////////////////////////////9tT6//bU+v/21Pr////////////////////////////evbH/3r2x/wAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf///////////////////////////9K49f/SuPX/3ML8/9zC/P///////////////////////////////////////////////////////////////////////////969sf/evbH/AAAAAAAAAAAAAAAAAAAAAAAAAADevbH/3r2x////////////////////////////0rj1/9zC/P/cwvz/9tT6/////////////////////////////////////////////////////////////////////////////////969sf/evbH/AAAAAAAAAAAAAAAAAAAAAN69sf/evbH////////////////////////////cwvz/3ML8//bU+v/21Pr//////////////////////////////////////9K49f/cwvz/3ML8////////////////////////////3r2x/969sf8AAAAAAAAAAAAAAAAAAAAA3r2x/969sf/evbH//////////////////////9zC/P/21Pr/9tT6//bU+v//////////////////////////////////////3ML8/9zC/P/21Pr////////////////////////////evbH/3r2x/wAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf//////////////////////////////////////////////////////3r2x///////////////////////cwvz/9tT6//bU+v//////////////////////3r2x/969sf/evbH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x///////////////////////////////////////////////////////evbH////////////////////////////////////////////////////////////evbH/3r2x/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADevbH/3r2x/969sf//////////////////////////////////////3r2x/969sf//////////////////////////////////////////////////////3r2x/969sf/evbH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADevbH/3r2x/969sf//////////////////////3r2x/969sf/evbH/3r2x/969sf/////////////////////////////////////////////////evbH/3r2x/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf/evbH/3r2x/969sf/evbH/3r2x/wAAAAYAAAAD3r2x/969sf/evbH/////////////////////////////////3r2x/969sf8AAAAMAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3r2x/969sf/evbH/3r2x/969sf8AAAABAAAAAQAAAAAAAAAA3r2x/969sf/evbH/3r2x/969sf/evbH/3r2x/969sf/evbH/AAAABgAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN69sf/evbH/3r2x/969sf/evbH/3r2x/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8Af///AD///gAf/nwAD/gYAAfgAAADwAAAAcAAAACAAAAAgAAAAAAAAAAAAAAAAAAAAQAAAAMAAAAHAAAAB4AAAA+AAAAfwAAAH8AAAA/AAAAPgAAAD4AAAAeAAAAHgAAAB8AAAAfgAAAP4AAAD/AAAB/8BgA//g8Af///wP8="),
+    auto;
+}
+
+/* Home page */
+.pp {
+  float: left;
+  padding-top: 5px;
+  padding-left: 0;
+  height: 400px;
+}
+
+.inline-icon {
+  vertical-align: -2px;
+}
+
+.status-value {
+  color: #ff00c5;
+  font-style: italic;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  text-decoration: underline dotted #ff00c5;
+  text-underline-offset: 2px;
+}
+
+.tooltiptext {
+  visibility: hidden;
+  width: max-content;
+  background-color: #ff00c5;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 8px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+  animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px) scale(0.9);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.win7 [role="tooltip"].is-top.is-right.contact-tooltip {
+  max-width: 400px;
+  font-size: 12px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  left: 110px;
+  top: 18px;
+}
+
+.win7 [role="tooltip"].contact-tooltip a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Pics page */
+.photo-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Links page */
+body.page-links p {
+  margin: 4px 0;
+  line-height: 1;
+}
+
+body.page-links img,
+body.page-links nav img {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+body.page-links img:hover,
+body.page-links nav img:hover {
+  transform: translateY(-2px);
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  fill: #ff00c5;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.desktop-preview {
+  display: block;
+  text-align: center;
+}
+
+/* Draw page */
+body.page-draw * {
+  box-sizing: border-box;
+}
+
+.drawbox {
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+body.page-draw canvas {
+  border: 1px solid black;
+  cursor: crosshair;
+}
+
+.draw-tooltip {
+  max-width: 127px;
+  font-size: 12px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  left: 355px;
+  top: -10px;
+}
+
+.draw-window {
+  max-width: 506px;
+  margin: 0 auto;
+}
+
+.draw-range-wrap {
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+#gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.image-container {
+  border: 1px solid #ccc;
+  padding: 5px;
+  max-width: 200px;
+  text-align: center;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

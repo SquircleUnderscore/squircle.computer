@@ -1,0 +1,179 @@
+/* Last.fm Now Listening widget */
+#listening {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#listening p {
+  font-size: 14px;
+  margin: 0;
+}
+
+#listening h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+#listening img {
+  width: 90px;
+  height: 90px;
+  border-radius: 5px;
+}
+
+#listening a img {
+  transition: transform 0.2s ease;
+}
+
+#listening a:hover img {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* 88x31 button embed box */
+.button-container {
+  width: 190px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ff00c5;
+  padding: 2px;
+  background: #ffffff;
+}
+
+.button-container img {
+  width: 88px;
+  height: 31px;
+  display: block;
+}
+
+.embed-wrap {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-left: 2px;
+}
+
+.embed-wrap input {
+  width: 100%;
+  font-size: 10px;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.embed-wrap button {
+  font-size: 10px;
+  padding: 1px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.buttonv {
+  text-align: center;
+  font-size: 8px;
+  padding: 1px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.buttonv button {
+  font-size: 8px;
+}
+
+/* Webrings & Johnvertisement */
+.webrings-box {
+  height: 145px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border: 1px solid #ff00c5;
+  padding: 0 10px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.webrings-inline {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.johnvertisement-frame {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  max-width: 732px;
+  width: 100%;
+  height: 94px;
+  border: none;
+  margin-top: 2px;
+}
+
+/* Right sidebar widgets */
+.profile-label {
+  font-size: 15px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+#counter-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#statuscafe {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-spacer {
+  display: block;
+  height: 10px;
+}
+
+/* Cat slideshow */
+#slideshow {
+  width: 300px;
+  height: auto;
+  margin: auto;
+  text-align: center;
+  position: relative;
+}
+
+#slideshow img {
+  position: absolute;
+  top: 5px;
+  left: 45px;
+  max-width: 100%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: transform 0.8s ease;
+}
+
+#slideshow img.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+/* Tor .onion Win7 window */
+.onion-window {
+  position: fixed;
+  top: 15%;
+  left: 32px;
+  z-index: 1000;
+}
+
+.onion-window .window {
+  max-width: 300px;
+}
+
+.onion-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}

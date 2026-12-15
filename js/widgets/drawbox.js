@@ -1,34 +1,18 @@
 /*
-        
-        FILL IN THESE VARIABLES BASED ON THE GUIDE AT https://drawbox.nekoweb.org
-        
-        IF YOU HAVE ANY QUESTION, SUGGESTIONS, OR NEED HELP, PLEASE EMAIL ME AT drawbox@jhorn.net OR @MONKEYBATION on DISCORD
-        
-				      /`·.¸
-				     /¸...¸`:·
-				 ¸.·´  ¸   `·.¸.·´)
-				: © ):´;      ¸  {
-				 `·.¸ `·  ¸.·´\`·¸)
-				     `\\´´\¸.·´
-        
+    FILL IN THESE VARIABLES BASED ON THE GUIDE AT https://drawbox.nekoweb.org
+    IF YOU HAVE ANY QUESTION, SUGGESTIONS, OR NEED HELP, PLEASE EMAIL ME AT drawbox@jhorn.net OR @MONKEYBATION on DISCORD
 */
 const GOOGLE_FORM_ID = "1FAIpQLSe2ipaqPuvK8m91LWirk-JGmUSC9Uz2NjXIS4LzjAkFUuFwog";
 const ENTRY_ID = "entry.1356547697";
 const GOOGLE_SHEET_ID = "1z5Y9qIryM7CgTJjgnghiYbnpdlsOmG5gKOMbq3yu8Zc";
 const DISPLAY_IMAGES = true;
 
-/*
-        
-        DONT EDIT BELOW THIS POINT IF YOU DONT KNOW WHAT YOU ARE DOING.
-        
-*/
-
 const CLIENT_ID = "b4fb95e0edc434c";
 const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/" + GOOGLE_SHEET_ID + "/export?format=csv";
 const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/" + GOOGLE_FORM_ID + "/formResponse";
 
-let canvas = document.getElementById("drawboxcanvas");
-let context = canvas.getContext("2d");
+const canvas = document.getElementById("drawboxcanvas");
+const context = canvas.getContext("2d");
 context.fillStyle = "white";
 context.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -37,10 +21,6 @@ let start_index = -1;
 let stroke_color = "black";
 let stroke_width = "2";
 let is_drawing = false;
-
-function change_color(element) {
-  stroke_color = element.style.background;
-}
 
 function start(event) {
   is_drawing = true;
@@ -71,13 +51,13 @@ function stop(event) {
 }
 
 function getX(event) {
-  return event.pageX
+  return event.pageX !== undefined
     ? event.pageX - canvas.offsetLeft
     : event.targetTouches[0].pageX - canvas.offsetLeft;
 }
 
 function getY(event) {
-  return event.pageY
+  return event.pageY !== undefined
     ? event.pageY - canvas.offsetTop
     : event.targetTouches[0].pageY - canvas.offsetTop;
 }
@@ -90,9 +70,9 @@ canvas.addEventListener("mousemove", draw, false);
 canvas.addEventListener("mouseup", stop, false);
 canvas.addEventListener("mouseout", stop, false);
 
-function Restore() {
+function restoreDrawing() {
   if (start_index <= 0) {
-    Clear();
+    clearDrawing();
   } else {
     start_index--;
     restore_array.pop();
@@ -100,7 +80,7 @@ function Restore() {
   }
 }
 
-function Clear() {
+function clearDrawing() {
   context.fillStyle = "white";
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -108,11 +88,29 @@ function Clear() {
   start_index = -1;
 }
 
-context.drawImage = function() {
-	console.warn("noo >:(");
+context.drawImage = function () {
+  console.warn("noo >:(");
 };
 
-document.getElementById("submit").addEventListener("click", async function () {
+document.querySelectorAll(".stroke-color").forEach((el) => {
+  el.addEventListener("click", () => {
+    stroke_color = el.style.background;
+  });
+});
+
+document.getElementById("undo-btn")?.addEventListener("click", restoreDrawing);
+document.getElementById("clear-btn")?.addEventListener("click", clearDrawing);
+document.getElementById("maximize-btn")?.addEventListener("click", () => {
+  window.open(window.location.href, "_blank");
+});
+document.getElementById("stroke-width-input")?.addEventListener("input", (e) => {
+  stroke_width = e.target.value;
+});
+document.getElementById("stroke-color-input")?.addEventListener("input", (e) => {
+  stroke_color = e.target.value;
+});
+
+document.getElementById("submit")?.addEventListener("click", async function () {
   const submitButton = document.getElementById("submit");
   const statusText = document.getElementById("status");
 
@@ -135,7 +133,6 @@ document.getElementById("submit").addEventListener("click", async function () {
     if (!data.success) throw new Error("Imgur upload failed");
 
     const imageUrl = data.data.link;
-    console.log("Uploaded image URL:", imageUrl);
 
     const googleFormData = new FormData();
     googleFormData.append(ENTRY_ID, imageUrl);
@@ -160,7 +157,6 @@ document.getElementById("submit").addEventListener("click", async function () {
 
 async function fetchImages() {
   if (!DISPLAY_IMAGES) {
-    console.log("Image display is disabled.");
     return;
   }
 
@@ -182,10 +178,15 @@ async function fetchImages() {
         const div = document.createElement("div");
         div.classList.add("image-container");
 
-        div.innerHTML = `
-                    <img src="${imgUrl}" alt="drawing">
-                    <p>${timestamp}</p>
-                `;
+        const img = document.createElement("img");
+        img.src = imgUrl;
+        img.alt = "drawing";
+
+        const p = document.createElement("p");
+        p.textContent = timestamp;
+
+        div.appendChild(img);
+        div.appendChild(p);
         gallery.appendChild(div);
       }
     });

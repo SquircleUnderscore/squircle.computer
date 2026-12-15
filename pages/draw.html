@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRAWBOX — Squircle.computer</title>
+  <link rel="stylesheet" type="text/css" href="../css/base.css">
+  <link rel="stylesheet" type="text/css" href="../css/pages.css">
+  <link rel="stylesheet" href="https://unpkg.com/7.css/dist/7.scoped.css">
+</head>
+<body class="page page-draw">
+  <div class="win7">
+    <div role="tooltip" class="is-top is-left draw-tooltip">Open in full screen</div>
+  </div>
+
+  <div class="win7">
+    <div class="window active draw-window">
+      <div class="title-bar">
+        <div class="title-bar-text">PAINT.NET</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" disabled></button>
+          <button id="maximize-btn" type="button" aria-label="Maximize"></button>
+          <button aria-label="Close" disabled></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="drawbox">
+    <canvas id="drawboxcanvas" width="500" height="500"></canvas>
+    <br>
+    <div style="background:red" class="stroke-color"></div>
+    <div style="background:blue" class="stroke-color"></div>
+    <div class="win7">
+      <button id="undo-btn" type="button">Undo</button>
+      <button id="clear-btn" type="button">Clear</button>
+    </div>
+    <div class="win7 draw-range-wrap">
+      <input id="stroke-width-input" type="range" min="1" max="100" value="2">
+    </div>
+    <input id="stroke-color-input" type="color" value="#000000">
+  </section>
+
+  <section class="drawbox">
+    <br>
+    <div class="win7">
+      <button id="submit" type="button">Submit drawing</button>
+    </div>
+  </section>
+
+  <p id="status"></p>
+
+  <h1>Submitted Drawings ☻</h1>
+  <div id="gallery">Loading images...</div>
+
+  <script src="../js/widgets/drawbox.js"></script>
+</body>
+</html>

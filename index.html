@@ -1,905 +1,326 @@
-
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
 
-<html>
-  <script data-goatcounter="https://squircle.goatcounter.com/count"
-  async src="//gc.zgo.at/count.js"></script>
- 
+  <!-- Facebook Meta Tags -->
+  <meta property="og:url" content="https://squircle.computer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SQUIRCLE DOT COMPUTER">
+  <meta property="og:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
+  <meta property="og:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
 
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="squircle.computer">
+  <meta property="twitter:url" content="https://squircle.computer">
+  <meta name="twitter:title" content="SQUIRCLE DOT COMPUTER">
+  <meta name="twitter:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
+  <meta name="twitter:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
 
+  <title>Squircle.computer</title>
 
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="assets/images/ui/intro-overlay.gif">
 
-<style>	
-body {
-	background-image: url('sakura.gif');
-      background-attachment: fixed;
-    overflow-x: hidden;
-      animation: move-background 40s linear infinite;
-
-} 
-
-@keyframes move-background {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: -255px 255px;
-    }
-}
-
-</style>
-
-
-
-
-
-<script type="text/javascript">
-    // <![CDATA[
-    var colours=new Array('#f00', '#f06', '#f0f', '#f6f', '#f39', '#f9c'); // colours of the hearts
-    var minisize=16; // smallest size of hearts in pixels
-    var maxisize=28; // biggest size of hearts in pixels
-    var hearts=66; // maximum number of hearts on screen
-    var over_or_under="over"; // set to "over" for hearts to always be on top, or "under" to allow them to float behind other objects
-    
-    /*****************************
-    *JavaScript Love Heart Cursor*
-    *  (c)2013+ mf2fm web-design *
-    *   http://www.mf2fm.com/rv  *
-    *  DON'T EDIT BELOW THIS BOX *
-    *****************************/
-    var x=ox=400;
-    var y=oy=300;
-    var swide=800;
-    var shigh=600;
-    var sleft=sdown=0;
-    var herz=new Array();
-    var herzx=new Array();
-    var herzy=new Array();
-    var herzs=new Array();
-    var kiss=false;
-    
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", mwah, { once: true });
-    } else {
-      mwah();
-    }
-    
-    function mwah() { if (document.getElementById) {
-      var i, heart;
-      for (i=0; i<hearts; i++) {
-        heart=createDiv("auto", "auto");
-        heart.style.visibility="hidden";
-        heart.style.zIndex=(over_or_under=="over")?"1001":"0";
-        heart.style.color=colours[i%colours.length];
-        heart.style.pointerEvents="none";
-        if (navigator.appName=="Microsoft Internet Explorer") heart.style.filter="alpha(opacity=75)";
-        else heart.style.opacity=0.75;
-        heart.appendChild(document.createTextNode(String.fromCharCode(9829)));
-        document.body.appendChild(heart);
-        herz[i]=heart;
-        herzy[i]=false;
-      }
-      set_scroll();
-      set_width();
-      herzle();
-    }}
-    
-    function herzle() {
-      var c;
-      if (Math.abs(x-ox)>1 || Math.abs(y-oy)>1) {
-        ox=x;
-        oy=y;
-        for (c=0; c<hearts; c++) if (herzy[c]===false) {
-          herz[c].firstChild.nodeValue=String.fromCharCode(9829);
-          herz[c].style.left=(herzx[c]=x-minisize/2)+"px";
-          herz[c].style.top=(herzy[c]=y-minisize)+"px";
-          herz[c].style.fontSize=minisize+"px";
-          herz[c].style.fontWeight='normal';
-          herz[c].style.visibility='visible';
-          herzs[c]=minisize;
-          break;
-        }
-      }
-      for (c=0; c<hearts; c++) if (herzy[c]!==false) blow_me_a_kiss(c);
-      setTimeout("herzle()", 40);
-    }
-    
-    document.onmousedown=pucker;
-    document.onmouseup=function(){clearTimeout(kiss);};
-    
-    function pucker() {
-      ox=-1;
-      oy=-1;
-      kiss=setTimeout('pucker()', 100);
-    }
-    
-    function blow_me_a_kiss(i) {
-      herzy[i]-=herzs[i]/minisize+i%2;
-      herzx[i]+=(i%5-2)/5;
-      if (herzy[i]<sdown-herzs[i] || herzx[i]<sleft-herzs[i] || herzx[i]>sleft+swide-herzs[i]) {
-        herz[i].style.visibility="hidden";
-        herzy[i]=false;
-      }
-      else if (herzs[i]>minisize+2 && Math.random()<.5/hearts) break_my_heart(i);
-      else {
-        if (Math.random()<maxisize/herzy[i] && herzs[i]<maxisize) herz[i].style.fontSize=(++herzs[i])+"px";
-        herz[i].style.top=herzy[i]+"px";
-        herz[i].style.left=herzx[i]+"px";
-      }
-    }
-    
-    function break_my_heart(i) {
-      var t;
-      herz[i].firstChild.nodeValue=String.fromCharCode(9676);
-      herz[i].style.fontWeight='bold';
-      herzy[i]=false;
-      for (t=herzs[i]; t<=maxisize; t++) setTimeout('herz['+i+'].style.fontSize="'+t+'px"', 60*(t-herzs[i]));
-      setTimeout('herz['+i+'].style.visibility="hidden";', 60*(t-herzs[i]));
-    }
-    
-    document.onmousemove=mouse;
-    function mouse(e) {
-      if (e) {
-        y=e.pageY;
-        x=e.pageX;
-      }
-      else {
-        set_scroll();
-        y=event.y+sdown;
-        x=event.x+sleft;
-      }
-    }
-    
-    window.onresize=set_width;
-    function set_width() {
-      var sw_min=999999;
-      var sh_min=999999;
-      if (document.documentElement && document.documentElement.clientWidth) {
-        if (document.documentElement.clientWidth>0) sw_min=document.documentElement.clientWidth;
-        if (document.documentElement.clientHeight>0) sh_min=document.documentElement.clientHeight;
-      }
-      if (typeof(self.innerWidth)=='number' && self.innerWidth) {
-        if (self.innerWidth>0 && self.innerWidth<sw_min) sw_min=self.innerWidth;
-        if (self.innerHeight>0 && self.innerHeight<sh_min) sh_min=self.innerHeight;
-      }
-      if (document.body.clientWidth) {
-        if (document.body.clientWidth>0 && document.body.clientWidth<sw_min) sw_min=document.body.clientWidth;
-        if (document.body.clientHeight>0 && document.body.clientHeight<sh_min) sh_min=document.body.clientHeight;
-      }
-      if (sw_min==999999 || sh_min==999999) {
-        sw_min=800;
-        sh_min=600;
-      }
-      swide=sw_min;
-      shigh=sh_min;
-    }
-    
-    window.onscroll=set_scroll;
-    function set_scroll() {
-      if (typeof(self.pageYOffset)=='number') {
-        sdown=self.pageYOffset;
-        sleft=self.pageXOffset;
-      }
-      else if (document.body && (document.body.scrollTop || document.body.scrollLeft)) {
-        sdown=document.body.scrollTop;
-        sleft=document.body.scrollLeft;
-      }
-      else if (document.documentElement && (document.documentElement.scrollTop || document.documentElement.scrollLeft)) {
-        sleft=document.documentElement.scrollLeft;
-        sdown=document.documentElement.scrollTop;
-      }
-      else {
-        sdown=0;
-        sleft=0;
-      }
-    }
-    
-    function createDiv(height, width) {
-      var div=document.createElement("div");
-      div.style.position="absolute";
-      div.style.height=height;
-      div.style.width=width;
-      div.style.overflow="hidden";
-      div.style.backgroundColor="transparent";
-      return (div);
-    }
-    // ]]>
-    </script>
-
-<!-- HTML Meta Tags -->
-<meta name="description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
-
-<!-- Facebook Meta Tags -->
-<meta property="og:url" content="https://squircle.computer">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SQUIRCLE DOT COMPUTER">
-<meta property="og:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
-<meta property="og:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
-
-<!-- Twitter Meta Tags -->
-<meta name="twitter:card" content="summary_large_image">
-<meta property="twitter:domain" content="squircle.computer">
-<meta property="twitter:url" content="https://squircle.computer">
-<meta name="twitter:title" content="SQUIRCLE DOT COMPUTER">
-<meta name="twitter:description" content="An amazing and incredible website! Experience something unforgettable. Squircle.computer goes beyond the competition to create the most immersive and exciting thing in the world! 🚀">
-<meta name="twitter:image" content="https://opengraph.b-cdn.net/production/images/7386f15e-b816-4c8a-a1bf-e7215e51b7cf.png?token=ZbBXKQInTcU-VKDqycSOqTny0sQNiUqPQAiSslp1e0M&height=675&width=1200&expires=33286536885">
-
-<!-- Meta Tags Generated via https://www.opengraph.xyz -->
-
-
-	<title>Squircle.computer</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
-  <link rel="stylesheet" href="siwwidget.css">
+  <link rel="stylesheet" type="text/css" href="css/base.css">
+  <link rel="stylesheet" type="text/css" href="css/layout.css">
+  <link rel="stylesheet" type="text/css" href="css/widgets.css">
+  <link rel="stylesheet" type="text/css" href="css/widgets/siwebring.css">
   <link rel="stylesheet" href="https://ultrakill.nekoweb.org/onionring.css">
   <link rel="stylesheet" href="https://milkyway.moe/onlinewire/onionring.css">
   <link rel="stylesheet" href="https://unpkg.com/7.css/dist/7.scoped.css">
 
-  <script type="text/javascript">
-    // <![CDATA[
-    var speed=100; // speed colours change, 1 second = 1000
-    var glow=5; // can be set from '0' for no glow, to 10
-    var raincol=new Array("#ff0000", "#ff5500", "#ffaa00", "#ffff00", "#aaff00", "#55ff00", "#00ff00", "#00ff55", "#00ffaa", "#00ffff", "#00aaff", "#0055ff", "#0000ff", "#5500ff", "#aa00ff", "#ff00ff", "#ff00aa", "#ff0055"); // change the colours if you want to
-    var alink="https://squircle.computer/"; // page to link text to (set to ="" for no link)
-    
-    /****************************
-    *    Rainbow Text Effect    *
-    *(c)2003-13 mf2fm web-design*
-    *  http://www.mf2fm.com/rv  *
-    * DON'T EDIT BELOW THIS BOX *
-    ****************************/
-    var rainbow, raintxt, raincnt=0;
-    
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", regenbogen, { once: true });
-    } else {
-      regenbogen();
-    }
-    
-    function regenbogen() { if (document.getElementById) {
-      var i, rainbeau;
-      rainbow=document.getElementById("rainbow");
-      raintxt=rainbow.firstChild.nodeValue;
-      while (rainbow.childNodes.length) rainbow.removeChild(rainbow.childNodes[0]);
-      for (i=0; i<raintxt.length; i++) {
-        rainbeau=document.createElement("span");
-        rainbeau.setAttribute("id", "rain"+i);
-        rainbeau.appendChild(document.createTextNode(raintxt.charAt(i)));
-        if (alink) {
-          rainbeau.style.cursor="pointer";
-          rainbeau.onclick=function() { top.location.href=alink; }
-        }
-        rainbow.appendChild(rainbeau);
-      }
-      rainbow=setInterval ("raining()", speed);
-    }}
-    
-    function raining() {
-      var i, c;
-      for (i=0; i<raintxt.length; i++) {
-        c=raincol[(i+raincnt)%raincol.length];
-        document.getElementById("rain"+i).style.color=c;
-      if (glow) document.getElementById("rain"+i).style.textShadow=c+" 0px 0px "+glow+"px";
-      }
-      raincnt++;
-    }
-    // ]]>
-    </script>
-
-
-
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="preload" as="image" href="https://squircle.computer/tenor.gif">
-
-
-<style>
-body:before {
-	content: " ";
-	height: 100vh;
-	width: 100vw;
-	display: block;
-	position: fixed; 
-	top: 0; 
-	left: 0; 
-	z-index: 20;
-	background-image: url('https://squircle.computer/tenor.gif');
-	background-size: cover;
-	background-repeat: no-repeat;
-    background-position:center;
-	animation: yourAnimation 2600ms ease 0s 1 normal forwards;
-	animation-play-state: paused;
-	pointer-events: none;
-  z-index: 9999;
-
-}
-
-html.intro-ready body:before {
-	animation-play-state: running;
-}
-
-@keyframes yourAnimation { 0.0%{ opacity: 1;} 75%{ opacity: 1; } 100%{ opacity: 0;} } 
-
-</style>
-
-<script>
-  (() => {
-    const introGif = new Image();
-    const startIntro = () => document.documentElement.classList.add("intro-ready");
-
-    introGif.addEventListener("load", startIntro, { once: true });
-    introGif.addEventListener("error", startIntro, { once: true });
-    introGif.src = "https://squircle.computer/tenor.gif";
-  })();
-</script>
-
+  <script src="js/effects/intro.js"></script>
+  <script data-goatcounter="https://squircle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
-<body>
-<button id="open-btn">☰</button>
-<div id="side-window">
-  <h1>Silly windows</h1>
-  
-  <div id="image-container" style="justify-content:center;flex-direction:row;flex-wrap:wrap; display:flex; flex-wrap:wrap; gap:3px; margin-top:3px;">
-    <img src="assets/images/mvu638.webp" alt="">
-    <img src="assets/images/trfufv.webp" alt="">
-    <img src="assets/images/5fyc69.gif" alt="">
-    <img src="assets/images/nsj31l.png" alt="">
-    <img src="assets/images/1aqwqr.gif" alt="">
-    <img src="assets/images/oivw5v.webp" alt="">
-    <img src="assets/images/4yvi00.webp" alt="">
-    <img src="assets/images/fwsvfa.jpg" alt="">
-    <img src="assets/images/p68a3c.gif" alt="">
-    <img src="assets/images/7s08jd.webp" alt="">
-    <img src="assets/images/drekp6.gif" alt="">
-    <img src="assets/images/0sc2pe.gif" alt="">
-    <img src="assets/images/pyl290.webp" alt="">
-    <img src="assets/images/qc8yjq.png" alt="">
-    <img src="assets/images/o7qf7b.webp" alt="">
-    <img src="assets/images/hvl579.gif" alt="">
-    <img src="assets/images/hyzxja.webp" alt="">
-    <img src="assets/images/b3ox7y.png" alt="">
-    <img src="assets/images/cujc6q.png" alt="">
-    <img src="assets/images/xz5b44.png" alt="">
-    <img src="assets/images/e3z9z9.gif" alt="">
-    <img src="assets/images/8q8e88.gif" alt="">
-    <img src="assets/images/kkrkkx.webp" alt="">
-    <img src="assets/images/joplau.png" alt="">
-    <img src="assets/images/ttqlx4.png" alt="">
-    <img src="assets/images/zdi0w7.png" alt="">
-    <img src="assets/images/4tgosx.png" alt="">
-    <img src="assets/images/v7iufo.webp" alt="">
-    <img src="assets/images/ujdjir.gif" alt="">
-    <img src="assets/images/1ckfmr.webp" alt="">
-    <img src="assets/images/9hd5hr.webp" alt="">
-    <img src="assets/images/q3h0hm.webp" alt="">
-    <img src="assets/images/th9xz7.webp" alt="">
-    <img src="assets/images/9hxhju.jpg" alt="">
-    <img src="assets/images/y1qe2o.webp" alt="">
-    <img src="assets/images/rcmbmd.gifv" alt="">
-    <img src="assets/images/2kkjz6.gif" alt="">
-    <img src="assets/images/sfvu7a.gif" alt="">
-    <img src="assets/images/5hzlga.webp" alt="">
-    <img src="assets/images/v08im8.jpg" alt="">
-    <img src="assets/images/bkuhk2.webp" alt="">
-    <img src="assets/images/l328mb.gif" alt="">
-    <img src="assets/images/zgtqo2.jpg" alt="">
-    <img src="assets/images/3wil84.webp" alt="">
-    <img src="assets/images/k1bjav.png" alt="">
-    <img src="assets/images/20csix.png" alt="">
-    <img src="assets/images/wo84z6.webp" alt="">
-    <img src="assets/images/3boloc.png" alt="">
-    <img src="assets/images/y72wd9.png" alt="">
-    <img src="assets/images/ezbesd.gif" alt="">
-    <img src="assets/images/9cdoqy.webp" alt="">
-    <img src="assets/images/tvsgkx.png" alt="">
-    <img src="assets/images/y5ytl1.gif" alt="">
-    <img src="assets/images/3wkeuz.webp" alt="">
-    <img src="assets/images/ed2r1e.webp" alt="">
-    <img src="assets/images/d88239.png" alt="">
-    <img src="assets/images/hvtkvx.gif" alt="">
-    <img src="assets/images/853dir.pnj" alt="">
-    <img src="assets/images/7okk8s.pnj" alt="">
-    <img src="assets/images/qtd0jl.png" alt="">
-    <img src="assets/images/jtfnei.gif" alt="">
-    <img src="assets/images/c8l7ns.png" alt="">
-    <img src="assets/images/v07yau.webp" alt="">
+<body class="home-shell">
+  <button id="open-btn" type="button" aria-label="Toggle stamps windows">☰</button>
+  <div id="side-window">
+    <h1>Stamps windows</h1>
+    <div id="image-container">
+      <img src="assets/images/stamps/mvu638.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/trfufv.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/5fyc69.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/nsj31l.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/1aqwqr.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/oivw5v.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/4yvi00.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/fwsvfa.jpg" loading="lazy" alt="">
+      <img src="assets/images/stamps/p68a3c.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/7s08jd.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/drekp6.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/0sc2pe.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/pyl290.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/qc8yjq.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/o7qf7b.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/hvl579.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/hyzxja.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/b3ox7y.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/cujc6q.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/xz5b44.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/e3z9z9.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/8q8e88.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/kkrkkx.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/joplau.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/ttqlx4.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/zdi0w7.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/4tgosx.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/v7iufo.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/ujdjir.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/1ckfmr.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/9hd5hr.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/q3h0hm.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/th9xz7.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/9hxhju.jpg" loading="lazy" alt="">
+      <img src="assets/images/stamps/y1qe2o.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/rcmbmd.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/2kkjz6.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/sfvu7a.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/5hzlga.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/v08im8.jpg" loading="lazy" alt="">
+      <img src="assets/images/stamps/bkuhk2.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/l328mb.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/zgtqo2.jpg" loading="lazy" alt="">
+      <img src="assets/images/stamps/3wil84.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/k1bjav.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/20csix.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/wo84z6.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/3boloc.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/y72wd9.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/ezbesd.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/9cdoqy.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/tvsgkx.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/y5ytl1.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/3wkeuz.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/ed2r1e.webp" loading="lazy" alt="">
+      <img src="assets/images/stamps/d88239.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/hvtkvx.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/853dir.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/7okk8s.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/qtd0jl.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/jtfnei.gif" loading="lazy" alt="">
+      <img src="assets/images/stamps/c8l7ns.png" loading="lazy" alt="">
+      <img src="assets/images/stamps/v07yau.webp" loading="lazy" alt="">
+    </div>
   </div>
-</div>
-
 
   <div id="content">
-	<div class="outer">
-		<div class="title">
-			<div class="site-title"><span id="rainbow">SQUIRCLE.COMPUTER</span></div>
-		
-      <br><br>
+    <div class="outer">
+      <div class="title">
+        <div class="site-title"><span id="rainbow">SQUIRCLE.COMPUTER</span></div>
+        <br><br>
+        <div id="wcb" class="carbonbadge"></div>
+        <script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
+      </div>
 
-      <div id="wcb" class="carbonbadge"></div>
-      <script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
+      <div class="banner-wrapper">
+        <div class="banner"></div>
+        <div class="scroller">
+          <marquee scrollamount="6" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" direction="left">
+            This website is optimized for <span class="bold">desktop </span>and<span class="bold"> Chrome-based </span>browsers. /// If you think some images are missing, it’s because catbox.moe is blocked by your government, like 🇦🇺 🇮🇪 🇮🇷 🇦🇫 <a href="https://rentry.org/catboxissues">see this.</a>
+          </marquee>
+        </div>
+      </div>
 
-		</div>
-  
-   
-		<div class="banner-wrapper">
-			<div class="banner"></div>
-			<div class="scroller">
-				 <marquee scrollamount="6" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" direction="left"> This website is optimized for <span class="bold">desktop </span>and<span class="bold"> Chrome-based </span>browsers. /// If you think some images are missing, it’s because catbox.moe is blocked by your government, like 🇦🇺 🇮🇪 🇮🇷 🇦🇫 <a href="https://rentry.org/catboxissues">see this.</a></marquee>
-			</div>
-      
-		</div>
-		<div class="left">
-			<div class="menu">
-				<a href="01home.html" target="content">home</a>
-				<a href="02pics.html" target="content" style="color: blueviolet;">my pics <img src="assets/images/xdbra2.gif" height="16" style="vertical-align: -4px;"></a>
-				<a href="04links.html" target="content">links</a>
-        <a href="05draw.html" target="content" style="font-weight: bold;">Free Draw</a>
-        <a onclick="window.open('/webdeck-player/index.html', 'Web Deck Player', 'height=250, width=600')">>player <img src="assets/images/543n1t.gif" height="16" style="vertical-align: -3px;"></a></a>
-			</div>
-			<div class="small">
-        <hr>
-       
+      <div class="left">
+        <div class="menu">
+          <a href="pages/home.html" target="content">home</a>
+          <a href="pages/pics.html" target="content" class="menu-link-pics">my pics <img src="assets/images/icons/xdbra2.gif" height="16" class="menu-icon-pics" alt=""></a>
+          <a href="pages/links.html" target="content">links</a>
+          <a href="pages/draw.html" target="content" class="menu-link-draw">Free Draw</a>
+          <a id="open-player-btn" href="webdeck-player/index.html" class="menu-link-player">&gt;player <img src="assets/images/icons/543n1t.gif" height="16" class="menu-icon-player" alt=""></a>
+        </div>
 
-          
-          <table>
-        <div class="menuside"> 
+        <div class="small">
+          <hr>
+          <div class="menuside">
             <div class="music">
-                <span class="titlewidget">Now Listening to:</span>
-                <div class="content">
-                    <div id="listening"></div>
-                </div>
+              <span class="titlewidget">Now Listening to:</span>
+              <div class="content">
+                <div id="listening"></div>
+              </div>
             </div>
           </div>
-
-          
-          </table>
-          
-        </hr>
-          <p style="font-size: 7px; text-align: center" >If nothing shows up, I’m probably sleeping xD</p>
-            <marquee  scrollamount="6" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" direction="left" style="text-align: center"><img src="assets/images/irhotd.gif"><img src="assets/images/5oxh61.gif"><img src="assets/images/s3brdm.gif"><img src="assets/images/m7w29m.jpg"><img src="assets/images/iyhdo6.gif"><img src="assets/images/8nbhet.gif"><img src="assets/images/up6q76.png"><img src='assets/images/nrt9jz.gif'><img src='assets/images/ekvq79.gif'><img src='assets/images/yr2a9b.png'><img src='assets/images/i3z7v2.png'><img src='assets/images/6vhnlw.webp'><iframe src="//incr.easrng.net/badge?key=squircle" style="background: url(//incr.easrng.net/bg.gif)" title="increment badge" width="88" height="31" frameborder="0"></iframe></marquee>
-            <br><br>
-            <iframe src="./lanyard.html" frameborder="0"  width="200" height="30" style="border:none; margin-top: -6px;"></iframe>
-<br><br>
-
-
-
-
-<div class="button-container">
-  <img src="button.gif" alt="SquircleComputer">
-  <div class="embed-wrap">
-    <input type="text" id="embedCode" value='<a href="https://squircle.computer"><img src="https://squircle.computer/button.gif" alt="SquircleComputer"></a>' readonly>
-    <button onclick="copyEmbed()">copy</button>
-  </div>
-</div>
-<div class="buttonv"style="text-align: center;      ">
-   <button onclick="copyEmbed2()" style="font-size: 8px;">SECRET VERSION</button>
-</div>
-
-
-
-<br>
-</div>
-            <iframe width="200" height="200" style="border:none; margin-top: -10px;" src="https://rubybulbs.net/neko.html"></iframe>
-
-
-
-		</div>
-		<div class="main">
-
-      <iframe name="content" src="01home.html" class="content" allowfullscreen></iframe>
-<br><br>
-
-
-                    <div style="height:145px; overflow-y:scroll; overflow-x:hidden; border:1px solid; border-color:#FF00C5; padding-left: 10px; padding-right: 10px; background-color:#fff;"><CENTER>
-
-
-
-            <div style="text-align: center; margin: 0 auto; ">
-        <a href="https://hotlinewebring.club/squircle/previous">←</a> <a href="https://hotlinewebring.club/">Hotline Webring</a> <a href="https://hotlinewebring.club/squircle/next">→</a> 
-        <a href='https://webring.dinhe.net/prev/https://squircle.computer'>←</a> <a href="https://webring.dinhe.net/">Retronaut</a> <a href='https://webring.dinhe.net/next/https://squircle.computer'>→</a>
-
-</div>
-
-<div id='francophonering'>
-  <script type="text/javascript" src="https://francophonering.neocities.org/onionring-variables.js"></script>
-  <script type="text/javascript" src="https://francophonering.neocities.org/onionring-widget.js"></script>
-</div>
-
-                    <div id='siwebring'>
-  	                    <script src="https://squircle.computer/siwebringuservars.js"></script>
-  	                    <script src="https://dears.nekoweb.org/siwebring/onionring-variables.js"></script>
-                        <script src="https://dears.nekoweb.org/siwebring/onionring-widget.js"></script>
-                    </div>
-
-<div id='onlinewire-webring'>
-<script type="text/javascript" src="https://milkyway.moe/onlinewire/onionring-variables.js"></script>
-<script type="text/javascript" src="https://milkyway.moe/onlinewire/onionring-widget.js"></script>
-</div>
-
-<div id='skibiring'> <script type="text/javascript" src="https://ultrakill.nekoweb.org/onionring-variables.js"></script> <script type="text/javascript" src="https://ultrakill.nekoweb.org/onionring-widget.js"></script> </div>
-                                        
-
-</CENTER>
-                  </div>
-
-    <iframe src="https://john.citrons.xyz/embed?ref=example.com" style="margin-left:auto;display:block;margin-right:auto;max-width:732px;width:100%;height:94px;border:none; margin-top: 2px"></iframe>
-
-
-
-
-
-    </div>
-		
-    
-    <div class="right">
-			<div class="profile">
-				<div class="avatar"></div>
-        <iframe src="https://free.timeanddate.com/clock/i9sz92qt/n195/fn8/pl35/pr20/tt0/tw0/tm1/ts1/tb4" frameborder="0" width="141" height="33"></iframe>
-
-
-				<p><b>Pseudo:</b> squircle <br>
-				  <b>Age:</b> <span id="age"></span><br>
-          <b>Languages: </b> fr, en<br>
-          <b>Pronouns:</b> any<br>
-          <b>Location:</b> europe, paris<br>
-          <b>Timezone:</b> GMT+1<br>
-        </p>
-        <p style="font-size: 15px; text-align: center; margin-bottom: 6px;">
-          Welcome at board visitor number:
-        </p>
-        
-        <div id="counter-wrapper" style="width: 100%; display: flex; justify-content: center; align-items: center;">
-          <script type="text/javascript" src="https://counter.websiteout.com/js/24/0/0/1"></script>
-        </div>
-        <p style="font-size: 15px; text-align: center; margin-bottom: 6px;">
-          status:
-        </p>
-        <div id="statuscafe" style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
-          <div id="statuscafe-username"></div>
-          <div id="statuscafe-content"></div>
-        </div>
-        
-        <script src="https://status.cafe/current-status.js?name=squircle" defer></script>
-        <span style="display: block; height: 10px;"></span>
-
-
-
-        <div id="slideshow" style="text-align: center;">
-          <img src="/cat/qb9pYzX.png" class="active" style="text-align: center;">
-          <img src="/cat/ExZ9JCk.png" style="text-align: center;">
-          <img src="/cat/jgeciGJ.png" style="text-align: center;">
-          <img src="/cat/WFpPzZn.png" style="text-align: center;">
-          <img src="/cat/4DlYPIa.png" style="text-align: center;">
-          <img src="/cat/MQadkUW.png" style="text-align: center;">
-          <img src="/cat/QRVupBA.png" style="text-align: center;">
-        </div>
-
-        <br><br>
-      </div>
-      <br>
-			<div class="likes">
-				<iframe width="190" height="190" style="border:none" src="https://dimden.neocities.org/navlink/" name="neolink"></iframe>
-            
-			</div>
-		</div>
-	</div>
-
-
-
-
-
-  <img id="hover-image" src="assets/images/hy7or1.png" style="position: fixed; bottom: 0; left: 1100px; width: 400px; height: auto; z-index: 999;">
-
-<div style="position: relative;">
-  <img  src="assets/images/lzvbn5.png" style="position: absolute; top: -972px; right: 380px; width: 100px; height: auto; z-index: 1000;" ></img>
-</div>
-
-
-
-
-<div style="position: relative;">
-  <img src="assets/images/kv4dtv.webp"  class="floating" style="position: absolute; top: -900px; right: 800px; width: 100px; height: auto; z-index: 1000;" ></img>
-</div>
-
-
-    <object id="melonland-surf-club" data="https://melonland.net/surf-badge.svg?fill=#ff00c5" type="image/svg+xml" style="width: 100px; height: 100px;"></object>
-
-
-
-<div class="win7" style="position: fixed; 
-            top: 15%;  
-            left: 32px;
-            z-index: 1000;">
-<div class="window active" style="max-width: 300px">
-  <div class="title-bar">
-    <div class="title-bar-text">.ONION</div>
-    <div class="title-bar-controls">
-      <button aria-label="Minimize"></button>
-      <button aria-label="Maximize"></button>
-      <button aria-label="Close"></button>
-    </div>
-  </div>
-  <div class="window-body has-space">
-  <p>Available via the Tor protocol <a href="http://squirclea6fbwc2ovownfqqtsuzhktjggggmcoo6mw2a7vsh3epxe6yd.onion/">⤻</a>.</p>
-             <section style="display: flex; justify-content: flex-end; gap: 6px">
-      <button onclick="window.open('http://squirclea6fbwc2ovownfqqtsuzhktjggggmcoo6mw2a7vsh3epxe6yd.onion/')">Open</button>
-    </section>
-  </div>
-</div>
-
-
-<div id="background"></div>
-
-
-</div>
-<video id="bg-video" loop>
-  <source src="/touhou.mp4" type="video/mp4">
-</video>
-<div id="content">
-
-<div style="text-align: center; margin: 0 auto; font-family: sans-serif; font-size: 15px; font-weight: bold; color: #FF00C5; margin-top: 18px;">↑ ↑ ↓ ↓ ← → ← → b a</div>
-
-
-
-</div>
-
-
-<script src="./oneko.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/@simondmc/popup-js@1.4.4/popup.min.js"></script>
-
-
-	<script type="text/javascript">
-		function Marquee(selector, speed) {
-			const parentSelector = document.querySelector(selector);
-			const clone = parentSelector.innerHTML;
-			const firstElement = parentSelector.children[0];
-			let i = 0;
-			console.log(firstElement);
-			parentSelector.insertAdjacentHTML('beforeend', clone);
-			parentSelector.insertAdjacentHTML('beforeend', clone);
-
-			setInterval(function () {
-				firstElement.style.marginLeft = `-${i}px`;
-				if (i > firstElement.clientWidth) {
-					i = 0;
-				}
-				i = i + speed;
-			}, 0);
-		}
-
-	//after window is completed load
-	//1 class selector for marquee
-	//2 marquee speed 0.2
-	windoscriptventListener('load', Marquee('.marquee', 0.4))
-
-</script>
-<br>
-
-<div id="wcb" class="carbonbadge"></div>
-<script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
-
-<script src="fslightbox.js"></script>
-
-<script>
-    // this script is under the MIT license (https://max.nekoweb.org/resources/license.txt)
-
-    const USERNAME = "polosteor"; // Put your LastFM username here
-    const BASE_URL = `https://lastfm-last-played.biancarosa.com.br/${USERNAME}/latest-song`;
-
-    const getTrack = async () => {
-        const request = await fetch(BASE_URL);
-        const json = await request.json();
-
-        let isPlaying = json.track['@attr']?.nowplaying || false;
-        let titleWidget = document.querySelector(".titlewidget");
-        let contentBox = document.querySelector(".content");
-
-        // always show the box
-        contentBox.style.display = "block";
-
-        // change the title with the appropriate GIF
-        if (isPlaying) {
-            titleWidget.innerHTML = `
-                Now Listening to
-                <img src="assets/images/qvamiy.gif">:
-            `;
-        } else {
-            titleWidget.innerHTML = `
-                Last song played
-                <img src="assets/images/m5dg8b.gif">:
-            `;
-        }
-
-        // update the content
-        document.getElementById("listening").innerHTML = `
-            <a href="${json.track.url}" target="_blank" rel="noopener noreferrer">
-                <img src="${json.track.image[3]['#text']}">
-            </a>
-            <div id="trackInfo">
-                <p id="artistName">${json.track.artist['#text']}</p>
-                <h3 id="trackName">${json.track.name}</h3>
+          <hr>
+
+          <p class="small-note">If nothing shows up, I’m probably sleeping xD</p>
+
+          <marquee scrollamount="6" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" direction="left" class="badges-marquee">
+            <img src="assets/images/badges/irhotd.gif" alt="">
+            <img src="assets/images/badges/5oxh61.gif" alt="">
+            <img src="assets/images/badges/s3brdm.gif" alt="">
+            <img src="assets/images/badges/m7w29m.jpg" alt="">
+            <img src="assets/images/badges/iyhdo6.gif" alt="">
+            <img src="assets/images/badges/8nbhet.gif" alt="">
+            <img src="assets/images/badges/up6q76.png" alt="">
+            <img src="assets/images/badges/nrt9jz.gif" alt="">
+            <img src="assets/images/badges/ekvq79.gif" alt="">
+            <img src="assets/images/badges/yr2a9b.png" alt="">
+            <img src="assets/images/badges/i3z7v2.png" alt="">
+            <img src="assets/images/badges/6vhnlw.webp" alt="">
+            <iframe src="//incr.easrng.net/badge?key=squircle" class="incr-badge" title="increment badge" width="88" height="31" frameborder="0"></iframe>
+          </marquee>
+
+          <br><br>
+          <iframe src="pages/lanyard.html" frameborder="0" width="200" height="30" class="lanyard-frame" title="Discord Status"></iframe>
+          <br><br>
+
+          <div class="button-container">
+            <img src="button.gif" alt="SquircleComputer">
+            <div class="embed-wrap">
+              <input type="text" id="embedCode" value='<a href="https://squircle.computer"><img src="https://squircle.computer/button.gif" alt="SquircleComputer"></a>' readonly>
+              <button id="copy-embed-btn" type="button">copy</button>
             </div>
-        `;
-    };
+          </div>
+          <div class="buttonv">
+            <button id="copy-embed-secret-btn" type="button">SECRET VERSION</button>
+          </div>
+          <br>
+        </div>
 
-    getTrack();
-    setInterval(() => { getTrack(); }, 10000);
-</script>
+        <iframe width="200" height="200" class="neko-frame" src="https://rubybulbs.net/neko.html" title="Nekolink"></iframe>
+      </div>
 
+      <div class="main">
+        <iframe name="content" src="pages/home.html" class="content" allowfullscreen title="Main content"></iframe>
+        <br><br>
 
-<script>
-  function copyEmbed() {
-    const input = document.getElementById("embedCode");
-    input.select();
-    input.setSelectionRange(0, 99999); // Mobile support
-    document.execCommand("copy");
-    alert("button code copied!");
-  }
-</script>
+        <div class="webrings-box">
+          <div class="webrings-inline">
+            <a href="https://hotlinewebring.club/squircle/previous">←</a> <a href="https://hotlinewebring.club/">Hotline Webring</a> <a href="https://hotlinewebring.club/squircle/next">→</a>
+            <a href="https://webring.dinhe.net/prev/https://squircle.computer">←</a> <a href="https://webring.dinhe.net/">Retronaut</a> <a href="https://webring.dinhe.net/next/https://squircle.computer">→</a>
+          </div>
 
-<script>
-function copyEmbed2() {
-  const code = `<a href="https://squircle.computer"><img src="https://squircle.computer/button2.gif" alt="SquircleComputer"></a>`;
-  
-  // Crée un élément temporaire pour copier le texte
-  const tempInput = document.createElement("textarea");
-  tempInput.value = code;
-  document.body.appendChild(tempInput);
-  tempInput.select();
-  document.execCommand("copy");
-  document.body.removeChild(tempInput);
+          <div id="francophonering">
+            <script src="https://francophonering.neocities.org/onionring-variables.js"></script>
+            <script src="https://francophonering.neocities.org/onionring-widget.js"></script>
+          </div>
 
-  // Affiche l'alerte
-  alert("Secret button copied!");
-}
+          <div id="siwebring">
+            <script src="js/widgets/siwebring-vars.js"></script>
+            <script src="https://dears.nekoweb.org/siwebring/onionring-variables.js"></script>
+            <script src="https://dears.nekoweb.org/siwebring/onionring-widget.js"></script>
+          </div>
 
-</script>
+          <div id="onlinewire-webring">
+            <script src="https://milkyway.moe/onlinewire/onionring-variables.js"></script>
+            <script src="https://milkyway.moe/onlinewire/onionring-widget.js"></script>
+          </div>
 
-<script src="https://cdn.rawgit.com/MachinisteWeb/konami-code-js/master/src/konami-code.js"></script>
+          <div id="skibiring">
+            <script src="https://ultrakill.nekoweb.org/onionring-variables.js"></script>
+            <script src="https://ultrakill.nekoweb.org/onionring-widget.js"></script>
+          </div>
+        </div>
 
+        <iframe src="https://john.citrons.xyz/embed?ref=example.com" class="johnvertisement-frame" title="Johnvertisement"></iframe>
+      </div>
 
-<script>
-  const bg = document.getElementById('background');
-  const video = document.getElementById('bg-video');
-  const info = document.getElementById('info');
-  const content = document.getElementById('content');
+      <div class="right">
+        <div class="profile">
+          <div class="avatar"></div>
+          <iframe src="https://free.timeanddate.com/clock/i9sz92qt/n195/fn8/pl35/pr20/tt0/tw0/tm1/ts1/tb4" frameborder="0" width="141" height="33" title="Paris Clock"></iframe>
 
-  new KonamiCode(function () {
-    bg.style.display = 'none';
-    video.style.display = 'block';
-    video.play();
-    content.classList.add('transparent');
-    info.innerText = "🎶 Bad Apple!! activé avec transparence !";
-    
-  });
-</script>
+          <p>
+            <b>Pseudo:</b> squircle <br>
+            <b>Age:</b> <span id="age"></span><br>
+            <b>Languages: </b> fr, en<br>
+            <b>Pronouns:</b> any<br>
+            <b>Location:</b> europe, paris<br>
+            <b>Timezone:</b> GMT+1<br>
+          </p>
 
-<script>
-  const images = document.querySelectorAll('#slideshow img');
-  let current = 0;
+          <p class="profile-label">Welcome at board visitor number:</p>
 
-  setInterval(() => {
-    images[current].classList.remove('active');
-    current = (current + 1) % images.length;
-    images[current].classList.add('active');
-  }, 3000); // 3000 ms = 3 secondes
-</script>
+          <div id="counter-wrapper">
+            <script src="https://counter.websiteout.com/js/24/0/0/1"></script>
+          </div>
 
+          <p class="profile-label">status:</p>
 
-<script>
-const steps = 25; // nombre d'étapes dans l'animation
-const maxTranslate = 300;
-const maxRotate = 360;
-const minScale = 0.4;
-const maxScale = 2.2;
+          <div id="statuscafe">
+            <div id="statuscafe-username"></div>
+            <div id="statuscafe-content"></div>
+          </div>
 
-let keyframes = `@keyframes teleport-chaos {\n`;
+          <script src="https://status.cafe/current-status.js?name=squircle" defer></script>
+          <span class="profile-spacer"></span>
 
-for (let i = 0; i <= steps; i++) {
-  const pct = Math.round((i / steps) * 100);
-  const x = Math.floor(Math.random() * (2 * maxTranslate) - maxTranslate);
-  const y = Math.floor(Math.random() * (2 * maxTranslate) - maxTranslate);
-  const rot = Math.floor(Math.random() * (2 * maxRotate) - maxRotate);
-  const scale = (Math.random() * (maxScale - minScale) + minScale).toFixed(2);
-  const opacity = Math.random() > 0.5 ? 0 : 1;
+          <div id="slideshow">
+            <img src="assets/images/cats/qb9pYzX.png" class="active" alt="">
+            <img src="assets/images/cats/ExZ9JCk.png" alt="">
+            <img src="assets/images/cats/jgeciGJ.png" alt="">
+            <img src="assets/images/cats/WFpPzZn.png" alt="">
+            <img src="assets/images/cats/4DlYPIa.png" alt="">
+            <img src="assets/images/cats/MQadkUW.png" alt="">
+            <img src="assets/images/cats/QRVupBA.png" alt="">
+          </div>
 
-  keyframes += `  ${pct}% { transform: translate(${x}px, ${y}px) rotate(${rot}deg) scale(${scale}); opacity: ${opacity}; }\n`;
-}
-
-keyframes += `}`;
-
-document.getElementById("teleport-style").textContent = keyframes;
-</script>
-<style id="teleport-style"></style>
-
-
-
-
-
-
-
-
-
-
-
-<script>
-    function updateAgeInSeconds() {
-        // Date de naissance : 21 mai 2009 à 00:00 heure locale en France (heure d'été, UTC+2)
-        var birthDate = new Date('2009-05-21T00:00:00+02:00');
-        var currentDate = new Date();
-
-        // Calcul de la différence en secondes (avec décimales)
-        var diffInSeconds = (currentDate - birthDate) / 1000;
-
-        // Formatage avec 2 chiffres après la virgule, virgule française
-        var formatted = diffInSeconds.toLocaleString('fr-FR', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-
-        // Affichage
-        document.getElementById('age').textContent = formatted + "s";
-    }
-
-    updateAgeInSeconds();
-    setInterval(updateAgeInSeconds, 10); 
-</script>
-
-  <script>
-    const toggleBtn = document.getElementById('open-btn');
-    const sideWindow = document.getElementById('side-window');
-    
-    function updateArrow() {
-      const isOpen = sideWindow.classList.contains('open');
-      toggleBtn.textContent = isOpen ? '❮' : '❯';
-    }
-
-    toggleBtn.addEventListener('click', () => {
-      sideWindow.classList.toggle('open');
-      updateArrow();
-    });
-
-    // Initial update in case class is preset
-    updateArrow();
-  </script>
-
-
-
-
-
-
-
-<script>
-  function isMobile() {
-    return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  }
-
-  function checkScreen() {
-    const tooSmall = window.innerWidth < 768; // seuil ajustable
-    const warning = document.getElementById('mobile-warning');
-    if (isMobile() || tooSmall) {
-      warning.style.display = 'flex';
-    } else {
-      warning.style.display = 'none';
-    }
-  }
-
-  window.addEventListener('resize', checkScreen);
-  window.addEventListener('DOMContentLoaded', checkScreen);
-</script>
-
-
-
-
-
-<script src="https://cursor-party.squircleunderscore.partykit.dev/cursors.js"></script>
-
-
-<div id="mobile-warning" style="display:none;">
-  <div id="mobile-warning-inner">
-    <p>Go to desktop, I didn't have time for mobile responsiveness, I have life.</p>
+          <br><br>
+        </div>
+        <br>
+        <div class="likes">
+          <iframe width="190" height="190" class="navlink-frame" src="https://dimden.neocities.org/navlink/" name="neolink" title="Navlink"></iframe>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 
+  <img id="hover-image" src="assets/images/decor/hy7or1.png" alt="">
+
+  <div class="decor-anchor">
+    <img src="assets/images/decor/lzvbn5.png" class="decor-sticker-top" alt="">
+  </div>
+
+  <div class="decor-anchor">
+    <img src="assets/images/decor/kv4dtv.webp" class="decor-sticker-float floating" alt="">
+  </div>
+
+  <object id="melonland-surf-club" data="https://melonland.net/surf-badge.svg?fill=#ff00c5" type="image/svg+xml"></object>
+
+  <div class="win7 onion-window">
+    <div class="window active">
+      <div class="title-bar">
+        <div class="title-bar-text">.ONION</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize"></button>
+          <button aria-label="Maximize"></button>
+          <button aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body has-space">
+        <p>Available via the Tor protocol <a href="http://squirclea6fbwc2ovownfqqtsuzhktjggggmcoo6mw2a7vsh3epxe6yd.onion/">⤻</a>.</p>
+        <section class="onion-actions">
+          <button id="open-onion-btn" type="button">Open</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="background"></div>
+  <video id="bg-video" loop>
+    <source src="assets/video/touhou.mp4" type="video/mp4">
+  </video>
+
+  <div class="konami-hint">↑ ↑ ↓ ↓ ← → ← → b a</div>
+
+  <div id="mobile-warning">
+    <div id="mobile-warning-inner">
+      <p>Go to desktop, I didn't have time for mobile responsiveness, I have life.</p>
+    </div>
+  </div>
+
+  <script src="js/effects/oneko.js" data-cat="assets/images/ui/oneko.gif"></script>
+  <script src="js/effects/heart-cursor.js"></script>
+  <script src="js/effects/rainbow-title.js"></script>
+  <script src="js/effects/konami-bad-apple.js"></script>
+  <script src="js/widgets/lastfm.js"></script>
+  <script src="js/main.js"></script>
+  <script src="https://cursor-party.squircleunderscore.partykit.dev/cursors.js"></script>
 </body>
 </html>

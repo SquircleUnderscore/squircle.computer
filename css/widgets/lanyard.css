@@ -1,0 +1,38 @@
+body.lanyard-body {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+
+.status-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.status-online {
+  color: #00c200;
+  text-shadow: 0 0 5px #00c200, 0 0 10px #00c200;
+  font-size: 22px;
+}
+
+.status-idle {
+  color: #ff9500;
+  text-shadow: 0 0 5px #ff9500, 0 0 10px #ff9500;
+  font-size: 22px;
+}
+
+.status-dnd {
+  color: #ff0000;
+  text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+  font-size: 22px;
+}
+
+.status-offline {
+  color: #000000;
+  text-shadow: 0 0 5px #555, 0 0 10px #000;
+  font-size: 22px;
+}
