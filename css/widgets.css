@@ -85,7 +85,7 @@
   overflow-y: scroll;
   overflow-x: hidden;
   border: 1px solid #ff00c5;
-  padding: 0 10px;
+  padding: 0 6px;
   background-color: #fff;
   text-align: center;
 }
@@ -106,9 +106,29 @@
   margin-top: 2px;
 }
 
+.webrings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin-top: 6px;
+}
+
+#onlinewire-webring {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
 #onlinewire-webring table,
 #onlinewire-webring > div {
   margin: 0 auto;
+}
+
+#onlinewire-webring img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Right sidebar widgets */
@@ -143,15 +163,15 @@
 /* Cat slideshow */
 #slideshow {
   width: 100%;
-  height: 24px;
-  margin: auto;
+  height: 20px;
+  margin: 0 auto 2px;
   text-align: center;
   position: relative;
 }
 
 #slideshow img {
   position: absolute;
-  top: 5px;
+  top: 0;
   left: 50%;
   max-width: 100%;
   opacity: 0;

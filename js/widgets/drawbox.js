@@ -92,12 +92,6 @@ context.drawImage = function () {
   console.warn("noo >:(");
 };
 
-document.querySelectorAll(".stroke-color").forEach((el) => {
-  el.addEventListener("click", () => {
-    stroke_color = el.style.background;
-  });
-});
-
 document.getElementById("undo-btn")?.addEventListener("click", restoreDrawing);
 document.getElementById("clear-btn")?.addEventListener("click", clearDrawing);
 document.getElementById("maximize-btn")?.addEventListener("click", () => {
