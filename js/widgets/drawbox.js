@@ -46,9 +46,13 @@ function saveState() {
 function getCanvasPoint(event) {
   const rect = canvas.getBoundingClientRect();
   const point = event.touches && event.touches.length ? event.touches[0] : event;
+  const borderLeft = canvas.clientLeft || 0;
+  const borderTop = canvas.clientTop || 0;
+  const innerWidth = rect.width - borderLeft * 2;
+  const innerHeight = rect.height - borderTop * 2;
   return {
-    x: (point.clientX - rect.left) * (canvas.width / rect.width),
-    y: (point.clientY - rect.top) * (canvas.height / rect.height),
+    x: (point.clientX - rect.left - borderLeft) * (canvas.width / innerWidth),
+    y: (point.clientY - rect.top - borderTop) * (canvas.height / innerHeight),
   };
 }
 
