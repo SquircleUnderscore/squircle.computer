@@ -9,41 +9,46 @@
   <link rel="stylesheet" href="https://unpkg.com/7.css/dist/7.scoped.css">
 </head>
 <body class="page page-draw">
-  <div class="win7 draw-window-wrap">
-    <div role="tooltip" class="is-top is-left draw-tooltip">Open in full screen</div>
-    <div class="window active draw-window">
-      <div class="title-bar">
-        <div class="title-bar-text">PAINT.NET</div>
-        <div class="title-bar-controls">
-          <button aria-label="Minimize" disabled></button>
-          <button id="maximize-btn" type="button" aria-label="Maximize"></button>
-          <button aria-label="Close" disabled></button>
+  <div class="draw-layout">
+    <div class="draw-canvas-wrap">
+      <div class="win7 draw-titlebar-wrap">
+        <div class="window active draw-titlebar">
+          <div class="title-bar">
+            <div class="title-bar-text">PAINT.NET</div>
+            <div class="title-bar-controls">
+              <button aria-label="Minimize" disabled></button>
+              <button id="maximize-btn" type="button" aria-label="Maximize"></button>
+              <button aria-label="Close" disabled></button>
+            </div>
+          </div>
         </div>
       </div>
+      <canvas id="drawboxcanvas" width="800" height="800"></canvas>
+    </div>
+
+    <div class="draw-controls">
+      <div class="win7 draw-actions">
+        <button id="undo-btn" type="button">Undo</button>
+        <button id="redo-btn" type="button">Redo</button>
+      </div>
+      <div class="win7">
+        <button id="clear-btn" type="button" class="draw-full-btn">Clear</button>
+      </div>
+      <div class="win7">
+        <input id="stroke-width-input" type="range" min="1" max="80" value="4" aria-label="Brush size">
+      </div>
+      <div>
+        <input id="stroke-color-input" type="color" value="#000000" aria-label="Brush color">
+      </div>
+      <div>
+        <input id="author-name-input" type="text" placeholder="Sign (optional)" maxlength="40" autocomplete="off">
+      </div>
+      <div class="win7">
+        <button id="submit" type="button" class="draw-full-btn">Submit drawing</button>
+      </div>
+      <p id="status"></p>
     </div>
   </div>
-
-  <section class="drawbox">
-    <canvas id="drawboxcanvas" width="500" height="500"></canvas>
-    <br>
-    <div class="win7">
-      <button id="undo-btn" type="button">Undo</button>
-      <button id="clear-btn" type="button">Clear</button>
-    </div>
-    <div class="win7 draw-range-wrap">
-      <input id="stroke-width-input" type="range" min="1" max="100" value="2">
-    </div>
-    <input id="stroke-color-input" type="color" value="#000000">
-  </section>
-
-  <section class="drawbox">
-    <br>
-    <div class="win7">
-      <button id="submit" type="button">Submit drawing</button>
-    </div>
-  </section>
-
-  <p id="status"></p>
 
   <h1>Submitted Drawings ☻</h1>
   <div id="gallery">Loading images...</div>

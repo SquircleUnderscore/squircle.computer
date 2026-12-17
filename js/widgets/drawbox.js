@@ -3,7 +3,8 @@
     IF YOU HAVE ANY QUESTION, SUGGESTIONS, OR NEED HELP, PLEASE EMAIL ME AT drawbox@jhorn.net OR @MONKEYBATION on DISCORD
 */
 const GOOGLE_FORM_ID = "1FAIpQLSe2ipaqPuvK8m91LWirk-JGmUSC9Uz2NjXIS4LzjAkFUuFwog";
-const ENTRY_ID = "entry.1356547697";
+const IMGUR_ID = "entry.1356547697";
+const NAME_ID = "entry.1420728577";
 const GOOGLE_SHEET_ID = "1z5Y9qIryM7CgTJjgnghiYbnpdlsOmG5gKOMbq3yu8Zc";
 const DISPLAY_IMAGES = true;
 
@@ -16,22 +17,59 @@ const context = canvas.getContext("2d");
 context.fillStyle = "white";
 context.fillRect(0, 0, canvas.width, canvas.height);
 
-let restore_array = [];
-let start_index = -1;
-let stroke_color = "black";
-let stroke_width = "2";
+const MAX_HISTORY = 35;
+const history = [context.getImageData(0, 0, canvas.width, canvas.height)];
+let historyIndex = 0;
+
+let stroke_color = "#000000";
+let stroke_width = "4";
 let is_drawing = false;
+
+const undoBtn = document.getElementById("undo-btn");
+const redoBtn = document.getElementById("redo-btn");
+
+function updateHistoryButtons() {
+  if (undoBtn) undoBtn.disabled = historyIndex <= 0;
+  if (redoBtn) redoBtn.disabled = historyIndex >= history.length - 1;
+}
+
+function saveState() {
+  history.length = historyIndex + 1;
+  history.push(context.getImageData(0, 0, canvas.width, canvas.height));
+  if (history.length > MAX_HISTORY) {
+    history.shift();
+  }
+  historyIndex = history.length - 1;
+  updateHistoryButtons();
+}
+
+function getCanvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  const point = event.touches && event.touches.length ? event.touches[0] : event;
+  return {
+    x: (point.clientX - rect.left) * (canvas.width / rect.width),
+    y: (point.clientY - rect.top) * (canvas.height / rect.height),
+  };
+}
 
 function start(event) {
   is_drawing = true;
+  const { x, y } = getCanvasPoint(event);
   context.beginPath();
-  context.moveTo(getX(event), getY(event));
+  context.moveTo(x, y);
+  context.lineTo(x + 0.01, y);
+  context.strokeStyle = stroke_color;
+  context.lineWidth = stroke_width;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.stroke();
   event.preventDefault();
 }
 
 function draw(event) {
   if (!is_drawing) return;
-  context.lineTo(getX(event), getY(event));
+  const { x, y } = getCanvasPoint(event);
+  context.lineTo(x, y);
   context.strokeStyle = stroke_color;
   context.lineWidth = stroke_width;
   context.lineCap = "round";
@@ -45,68 +83,82 @@ function stop(event) {
   context.stroke();
   context.closePath();
   is_drawing = false;
-  restore_array.push(context.getImageData(0, 0, canvas.width, canvas.height));
-  start_index++;
-  event.preventDefault();
+  saveState();
+  if (event && event.cancelable) {
+    event.preventDefault();
+  }
 }
 
-function getX(event) {
-  return event.pageX !== undefined
-    ? event.pageX - canvas.offsetLeft
-    : event.targetTouches[0].pageX - canvas.offsetLeft;
-}
-
-function getY(event) {
-  return event.pageY !== undefined
-    ? event.pageY - canvas.offsetTop
-    : event.targetTouches[0].pageY - canvas.offsetTop;
-}
-
-canvas.addEventListener("touchstart", start, false);
-canvas.addEventListener("touchmove", draw, false);
-canvas.addEventListener("touchend", stop, false);
+canvas.addEventListener("touchstart", start, { passive: false });
+canvas.addEventListener("touchmove", draw, { passive: false });
+canvas.addEventListener("touchend", stop, { passive: false });
 canvas.addEventListener("mousedown", start, false);
 canvas.addEventListener("mousemove", draw, false);
 canvas.addEventListener("mouseup", stop, false);
 canvas.addEventListener("mouseout", stop, false);
 
-function restoreDrawing() {
-  if (start_index <= 0) {
-    clearDrawing();
-  } else {
-    start_index--;
-    restore_array.pop();
-    context.putImageData(restore_array[start_index], 0, 0);
-  }
+function undoDrawing() {
+  if (historyIndex <= 0) return;
+  historyIndex--;
+  context.putImageData(history[historyIndex], 0, 0);
+  updateHistoryButtons();
+}
+
+function redoDrawing() {
+  if (historyIndex >= history.length - 1) return;
+  historyIndex++;
+  context.putImageData(history[historyIndex], 0, 0);
+  updateHistoryButtons();
 }
 
 function clearDrawing() {
   context.fillStyle = "white";
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillRect(0, 0, canvas.width, canvas.height);
-  restore_array = [];
-  start_index = -1;
+  saveState();
 }
 
 context.drawImage = function () {
   console.warn("noo >:(");
 };
 
-document.getElementById("undo-btn")?.addEventListener("click", restoreDrawing);
+undoBtn?.addEventListener("click", undoDrawing);
+redoBtn?.addEventListener("click", redoDrawing);
 document.getElementById("clear-btn")?.addEventListener("click", clearDrawing);
 document.getElementById("maximize-btn")?.addEventListener("click", () => {
   window.open(window.location.href, "_blank");
 });
-document.getElementById("stroke-width-input")?.addEventListener("input", (e) => {
-  stroke_width = e.target.value;
-});
 document.getElementById("stroke-color-input")?.addEventListener("input", (e) => {
   stroke_color = e.target.value;
 });
+document.getElementById("stroke-width-input")?.addEventListener("input", (e) => {
+  stroke_width = e.target.value;
+});
+
+window.addEventListener("keydown", (e) => {
+  const activeTag = document.activeElement?.tagName;
+  if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+  const key = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && key === "z") {
+    e.preventDefault();
+    if (e.shiftKey) {
+      redoDrawing();
+    } else {
+      undoDrawing();
+    }
+  } else if ((e.ctrlKey || e.metaKey) && key === "y") {
+    e.preventDefault();
+    redoDrawing();
+  }
+});
+
+updateHistoryButtons();
 
 document.getElementById("submit")?.addEventListener("click", async function () {
   const submitButton = document.getElementById("submit");
   const statusText = document.getElementById("status");
+  const authorInput = document.getElementById("author-name-input");
+  const authorName = (authorInput?.value || "").trim() || "anonymous";
 
   submitButton.disabled = true;
   statusText.textContent = "Uploading...";
@@ -129,7 +181,10 @@ document.getElementById("submit")?.addEventListener("click", async function () {
     const imageUrl = data.data.link;
 
     const googleFormData = new FormData();
-    googleFormData.append(ENTRY_ID, imageUrl);
+    googleFormData.append(IMGUR_ID, imageUrl);
+    if (NAME_ID) {
+      googleFormData.append(NAME_ID, authorName);
+    }
 
     await fetch(GOOGLE_FORM_URL, {
       method: "POST",
@@ -149,6 +204,35 @@ document.getElementById("submit")?.addEventListener("click", async function () {
   }
 });
 
+function parseCsvRow(line) {
+  const fields = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"' && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        current += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      fields.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  fields.push(current.trim());
+  return fields;
+}
+
 async function fetchImages() {
   if (!DISPLAY_IMAGES) {
     return;
@@ -157,16 +241,18 @@ async function fetchImages() {
   try {
     const response = await fetch(GOOGLE_SHEET_URL);
     const csvText = await response.text();
-    const rows = csvText.split("\n").slice(1);
+    const rows = csvText.trim().split(/\r?\n/).slice(1);
 
     const gallery = document.getElementById("gallery");
     gallery.innerHTML = "";
     rows.reverse().forEach((row) => {
-      const columns = row.split(",");
+      if (!row.trim()) return;
+      const columns = parseCsvRow(row);
       if (columns.length < 2) return;
 
-      const timestamp = columns[0].trim();
-      const imgUrl = columns[1].trim().replace(/"/g, "");
+      const timestamp = columns[0];
+      const imgUrl = columns[1];
+      const author = columns[2] || "";
 
       if (imgUrl.startsWith("http")) {
         const div = document.createElement("div");
@@ -174,13 +260,22 @@ async function fetchImages() {
 
         const img = document.createElement("img");
         img.src = imgUrl;
-        img.alt = "drawing";
+        img.alt = author ? `Drawing by ${author}` : "drawing";
+        img.loading = "lazy";
+
+        div.appendChild(img);
+
+        if (author) {
+          const authorP = document.createElement("p");
+          authorP.className = "drawing-author";
+          authorP.textContent = `By: ${author}`;
+          div.appendChild(authorP);
+        }
 
         const p = document.createElement("p");
         p.textContent = timestamp;
-
-        div.appendChild(img);
         div.appendChild(p);
+
         gallery.appendChild(div);
       }
     });

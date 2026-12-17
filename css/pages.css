@@ -10,6 +10,8 @@ body.custom-cursor {
   float: left;
   padding-top: 5px;
   padding-left: 0;
+  margin-right: 6px;
+  margin-bottom: 10px;
   height: 400px;
 }
 
@@ -142,48 +144,129 @@ body.page-links nav img:hover {
 }
 
 /* Draw page */
+body.page-draw {
+  padding: 10px 10px 12px;
+  user-select: none;
+}
+
 body.page-draw * {
   box-sizing: border-box;
 }
 
-.drawbox {
-  margin: 0 auto;
+.draw-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
   width: 100%;
-  text-align: center;
+  max-width: 564px;
+  margin: 0 auto 12px;
+}
+
+.draw-canvas-wrap {
+  flex: 0 0 410px;
+  width: 410px;
+}
+
+.draw-titlebar-wrap {
+  position: relative;
+  width: 410px;
+}
+
+.win7 .window.draw-titlebar {
+  width: 100%;
+  box-shadow: none;
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 body.page-draw canvas {
-  border: 1px solid black;
+  display: block;
+  width: 410px;
+  height: 410px;
+  border: 1px solid #000;
+  background: #fff;
   cursor: crosshair;
+  touch-action: none;
 }
 
-.draw-window-wrap {
-  max-width: 506px;
-  margin: 0 auto;
-  position: relative;
+.draw-controls {
+  flex: 0 0 134px;
+  width: 134px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.win7 [role="tooltip"].is-top.is-left.draw-tooltip {
-  width: max-content;
+.draw-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.win7.draw-actions button {
+  flex: 1;
   min-width: 0;
-  min-height: 0;
-  white-space: nowrap;
-  font-size: 12px;
-  padding: 4px 8px;
-  line-height: 1.2;
-  left: auto;
-  right: 34px;
-  top: -6px;
-  margin-left: auto;
+  padding: 0 4px;
 }
 
-.draw-window {
+.win7 .draw-full-btn {
   width: 100%;
+  min-width: 0;
 }
 
-.draw-range-wrap {
-  max-width: 180px;
-  margin: 0 auto;
+#stroke-width-input {
+  width: 100%;
+  margin: 0;
+}
+
+#stroke-color-input {
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  cursor: pointer;
+}
+
+#author-name-input {
+  width: 100%;
+  padding: 3px 5px;
+  font-family: inherit;
+  font-size: 12px;
+  border: 1px solid #888;
+  background: #fff;
+  user-select: text;
+}
+
+#status {
+  margin: 0;
+  font-size: 11px;
+  min-height: 14px;
+}
+
+@media (min-width: 750px) {
+  .draw-layout {
+    max-width: 700px;
+  }
+  .draw-canvas-wrap,
+  .draw-titlebar-wrap {
+    flex: 0 0 540px;
+    width: 540px;
+  }
+  body.page-draw canvas {
+    width: 540px;
+    height: 540px;
+  }
+}
+
+@media (max-width: 500px) {
+  .draw-layout {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .draw-controls {
+    margin-top: 0;
+  }
 }
 
 #gallery {
@@ -208,6 +291,12 @@ body.page-draw canvas {
   font-size: 11px;
   margin: 4px 0 0;
   word-break: break-word;
+}
+
+.image-container p.drawing-author {
+  font-weight: bold;
+  color: #ff00c5;
+  margin-top: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
