@@ -106,6 +106,11 @@
   margin-top: 2px;
 }
 
+#onlinewire-webring table,
+#onlinewire-webring > div {
+  margin: 0 auto;
+}
+
 /* Right sidebar widgets */
 .profile-label {
   font-size: 15px;
@@ -137,8 +142,8 @@
 
 /* Cat slideshow */
 #slideshow {
-  width: 300px;
-  height: auto;
+  width: 100%;
+  height: 24px;
   margin: auto;
   text-align: center;
   position: relative;
@@ -147,16 +152,16 @@
 #slideshow img {
   position: absolute;
   top: 5px;
-  left: 45px;
+  left: 50%;
   max-width: 100%;
   opacity: 0;
-  transform: scale(1.05);
-  transition: transform 0.8s ease;
+  transform: translateX(-50%) scale(1.05);
+  transition: transform 0.8s ease, opacity 0.4s ease;
 }
 
 #slideshow img.active {
   opacity: 1;
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
   z-index: 1;
 }
 
@@ -164,12 +169,20 @@
 .onion-window {
   position: fixed;
   top: 15%;
-  left: 32px;
-  z-index: 1000;
+  left: 35px;
+  z-index: 999;
 }
 
 .onion-window .window {
-  max-width: 300px;
+  max-width: 195px;
+}
+
+.onion-window.minimized .window-body {
+  display: none;
+}
+
+.onion-window.closed {
+  display: none;
 }
 
 .onion-actions {

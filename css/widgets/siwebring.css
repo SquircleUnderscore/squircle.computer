@@ -11,6 +11,7 @@
   text-align: center;
   width: 315px;
   height: 175px;
+  margin: 8px auto;
   border: 3px #ff74b8 solid;
   font-size: 16px;
 }

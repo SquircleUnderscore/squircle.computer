@@ -20,6 +20,10 @@
 
     if (bg) bg.style.display = "none";
     if (video) {
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.load();
+      }
       video.style.display = "block";
       video.play().catch(() => {});
     }

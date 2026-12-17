@@ -81,9 +81,29 @@ body.custom-cursor {
 
 /* Pics page */
 .photo-gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.photo-gallery a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #ff00c5;
+  aspect-ratio: 4 / 3;
+  background: #fff0fa;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.photo-gallery a:hover img {
+  transform: scale(1.04);
 }
 
 /* Links page */
@@ -133,12 +153,23 @@ body.page-draw canvas {
 }
 
 .draw-tooltip {
-  max-width: 127px;
+  width: max-content;
+  white-space: nowrap;
   font-size: 12px;
   padding: 6px 10px;
   line-height: 1.4;
-  left: 355px;
+  left: 336px;
   top: -10px;
+}
+
+.stroke-color {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #000;
+  cursor: pointer;
+  margin: 4px 2px;
+  vertical-align: middle;
 }
 
 .draw-window {
@@ -152,20 +183,36 @@ body.page-draw canvas {
 }
 
 #gallery {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
 .image-container {
   border: 1px solid #ccc;
   padding: 5px;
-  max-width: 200px;
   text-align: center;
 }
 
 .image-container img {
-  max-width: 100%;
+  width: 100%;
   height: auto;
   display: block;
+}
+
+.image-container p {
+  font-size: 11px;
+  margin: 4px 0 0;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip:hover .tooltiptext {
+    animation: none;
+  }
+  .photo-gallery img,
+  body.page-links img,
+  body.page-links nav img {
+    transition: none;
+  }
 }

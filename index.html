@@ -30,7 +30,6 @@
   <link rel="stylesheet" type="text/css" href="css/layout.css">
   <link rel="stylesheet" type="text/css" href="css/widgets.css">
   <link rel="stylesheet" type="text/css" href="css/widgets/siwebring.css">
-  <link rel="stylesheet" href="https://ultrakill.nekoweb.org/onionring.css">
   <link rel="stylesheet" href="https://milkyway.moe/onlinewire/onionring.css">
   <link rel="stylesheet" href="https://unpkg.com/7.css/dist/7.scoped.css">
 
@@ -183,7 +182,7 @@
           <br>
         </div>
 
-        <iframe width="200" height="200" class="neko-frame" src="https://rubybulbs.net/neko.html" title="Nekolink"></iframe>
+        <iframe width="200" height="200" class="neko-frame" src="https://tabbygarf.neocities.org/tabbyads/embed.html" name="TabbyAds" title="TabbyAds"></iframe>
       </div>
 
       <div class="main">
@@ -196,11 +195,6 @@
             <a href="https://webring.dinhe.net/prev/https://squircle.computer">←</a> <a href="https://webring.dinhe.net/">Retronaut</a> <a href="https://webring.dinhe.net/next/https://squircle.computer">→</a>
           </div>
 
-          <div id="francophonering">
-            <script src="https://francophonering.neocities.org/onionring-variables.js"></script>
-            <script src="https://francophonering.neocities.org/onionring-widget.js"></script>
-          </div>
-
           <div id="siwebring">
             <script src="js/widgets/siwebring-vars.js"></script>
             <script src="https://dears.nekoweb.org/siwebring/onionring-variables.js"></script>
@@ -210,11 +204,6 @@
           <div id="onlinewire-webring">
             <script src="https://milkyway.moe/onlinewire/onionring-variables.js"></script>
             <script src="https://milkyway.moe/onlinewire/onionring-widget.js"></script>
-          </div>
-
-          <div id="skibiring">
-            <script src="https://ultrakill.nekoweb.org/onionring-variables.js"></script>
-            <script src="https://ultrakill.nekoweb.org/onionring-widget.js"></script>
           </div>
         </div>
 
@@ -268,29 +257,23 @@
           <iframe width="190" height="190" class="navlink-frame" src="https://dimden.neocities.org/navlink/" name="neolink" title="Navlink"></iframe>
         </div>
       </div>
+      <img src="assets/images/decor/lzvbn5.png" class="decor-sticker-top" alt="">
+      <img src="assets/images/decor/kv4dtv.webp" class="decor-sticker-float floating" alt="">
     </div>
   </div>
 
   <img id="hover-image" src="assets/images/decor/hy7or1.png" alt="">
 
-  <div class="decor-anchor">
-    <img src="assets/images/decor/lzvbn5.png" class="decor-sticker-top" alt="">
-  </div>
-
-  <div class="decor-anchor">
-    <img src="assets/images/decor/kv4dtv.webp" class="decor-sticker-float floating" alt="">
-  </div>
-
   <object id="melonland-surf-club" data="https://melonland.net/surf-badge.svg?fill=#ff00c5" type="image/svg+xml"></object>
 
-  <div class="win7 onion-window">
+  <div id="onion-window" class="win7 onion-window">
     <div class="window active">
       <div class="title-bar">
         <div class="title-bar-text">.ONION</div>
         <div class="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
+          <button id="onion-minimize-btn" type="button" aria-label="Minimize"></button>
+          <button type="button" aria-label="Maximize" disabled></button>
+          <button id="onion-close-btn" type="button" aria-label="Close"></button>
         </div>
       </div>
       <div class="window-body has-space">
@@ -303,9 +286,7 @@
   </div>
 
   <div id="background"></div>
-  <video id="bg-video" loop>
-    <source src="assets/video/touhou.mp4" type="video/mp4">
-  </video>
+  <video id="bg-video" loop preload="none" data-src="assets/video/touhou.mp4"></video>
 
   <div class="konami-hint">↑ ↑ ↓ ↓ ← → ← → b a</div>
 

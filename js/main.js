@@ -12,7 +12,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Tor .onion popup button
+  // Tor .onion popup button & window controls
+  const onionWindow = document.getElementById("onion-window");
+  const onionMinBtn = document.getElementById("onion-minimize-btn");
+  const onionCloseBtn = document.getElementById("onion-close-btn");
+  if (onionWindow && onionMinBtn) {
+    onionMinBtn.addEventListener("click", () => {
+      onionWindow.classList.toggle("minimized");
+    });
+  }
+  if (onionWindow && onionCloseBtn) {
+    onionCloseBtn.addEventListener("click", () => {
+      onionWindow.classList.add("closed");
+    });
+  }
+
   const onionBtn = document.getElementById("open-onion-btn");
   if (onionBtn) {
     onionBtn.addEventListener("click", () => {

@@ -64,6 +64,7 @@ html.intro-ready body.home-shell::before {
 }
 
 .outer {
+  position: relative;
   width: 1000px;
   height: 999px;
   border: 1px solid #ff00c5;
@@ -106,7 +107,7 @@ html.intro-ready body.home-shell::before {
 .banner-wrapper {
   display: inline-block;
   vertical-align: top;
-  width: 540px;
+  width: 690px;
   height: 200px;
 }
 
@@ -290,8 +291,8 @@ html.intro-ready body.home-shell::before {
 #hover-image {
   position: fixed;
   bottom: 0;
-  left: 1100px;
-  width: 400px;
+  right: 0;
+  width: clamp(150px, 15vw, 340px);
   height: auto;
   z-index: 999;
 }
@@ -300,26 +301,24 @@ html.intro-ready body.home-shell::before {
   content: url("../assets/images/decor/klmz4l.png");
 }
 
-.decor-anchor {
-  position: relative;
-}
-
 .decor-sticker-top {
   position: absolute;
-  top: -972px;
-  right: 380px;
+  top: 40px;
+  right: 170px;
   width: 100px;
   height: auto;
   z-index: 1000;
+  pointer-events: none;
 }
 
 .decor-sticker-float {
   position: absolute;
-  top: -900px;
-  right: 800px;
+  top: 106px;
+  left: 312px;
   width: 100px;
   height: auto;
   z-index: 1000;
+  pointer-events: none;
 }
 
 @keyframes floating {
@@ -371,13 +370,13 @@ html.intro-ready body.home-shell::before {
 #side-window {
   position: fixed;
   top: 20px;
-  left: -369px;
-  width: 369px;
+  left: -338px;
+  width: 338px;
   height: calc(100% - 40px);
   background-color: #fff;
   border: 1px solid #ff00c5;
   transition: left 0.3s ease-in-out;
-  padding: 20px;
+  padding: 8px;
   box-sizing: border-box;
   z-index: 1000;
   border-radius: 0;
@@ -432,4 +431,19 @@ video#bg-video {
   padding: 2em;
   font-family: sans-serif;
   font-size: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-shell {
+    animation: none;
+  }
+  body.home-shell::before {
+    display: none;
+  }
+  .floating {
+    animation: none;
+  }
+  #side-window {
+    transition: none;
+  }
 }
