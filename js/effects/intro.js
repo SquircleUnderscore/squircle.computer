@@ -10,7 +10,7 @@
 
   introGif.addEventListener("load", startIntro, { once: true });
   introGif.addEventListener("error", startIntro, { once: true });
-  introGif.src = "assets/images/ui/intro-overlay.gif";
+  introGif.src = "assets/images/ui/intro-overlay.webp";
 
   if (introGif.complete) {
     startIntro();

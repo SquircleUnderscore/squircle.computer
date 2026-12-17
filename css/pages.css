@@ -157,6 +157,12 @@ body.page-draw canvas {
   cursor: crosshair;
 }
 
+.draw-window-wrap {
+  max-width: 506px;
+  margin: 0 auto;
+  position: relative;
+}
+
 .win7 [role="tooltip"].is-top.is-left.draw-tooltip {
   width: max-content;
   min-width: 0;
@@ -165,13 +171,14 @@ body.page-draw canvas {
   font-size: 12px;
   padding: 4px 8px;
   line-height: 1.2;
-  left: 368px;
+  left: auto;
+  right: 34px;
   top: -6px;
+  margin-left: auto;
 }
 
 .draw-window {
-  max-width: 506px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .draw-range-wrap {
