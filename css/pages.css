@@ -143,6 +143,57 @@ body.page-links nav img:hover {
   text-align: center;
 }
 
+.devices-carousel {
+  max-width: 548px;
+  margin: 10px auto 14px;
+  --f-button-width: 36px;
+  --f-button-height: 36px;
+  --f-button-border-radius: 50%;
+  --f-button-color: #ffffff;
+  --f-button-hover-color: #ffffff;
+  --f-button-bg: rgba(0, 0, 0, 0.55);
+  --f-button-hover-bg: rgba(255, 0, 197, 0.85);
+  --f-button-active-bg: rgba(255, 0, 197, 0.95);
+  --f-button-svg-width: 22px;
+  --f-button-svg-height: 22px;
+  --f-button-svg-stroke-width: 3;
+  --f-carousel-dot-color: #ff00c5;
+}
+
+.devices-carousel .f-carousel__nav .f-button svg {
+  stroke-width: 3;
+}
+
+.devices-carousel .f-carousel__slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 356px;
+  padding: 0;
+}
+
+.devices-carousel .f-carousel__slide a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.devices-carousel .f-carousel__slide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.devices-carousel a:hover,
+.devices-carousel img:hover {
+  transform: none;
+}
+
 /* Draw page */
 body.page-draw {
   padding: 10px 10px 12px;

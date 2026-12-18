@@ -1,6 +1,6 @@
 // This script is under the MIT license (https://max.nekoweb.org/resources/license.txt)
 (() => {
-  const USERNAME = "polosteor";
+  const USERNAME = "sqr_";
   const BASE_URL = `https://lastfm-last-played.biancarosa.com.br/${USERNAME}/latest-song`;
 
   const getTrack = async () => {

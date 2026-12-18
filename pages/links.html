@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Links — Squircle.computer</title>
   <link rel="stylesheet" type="text/css" href="../css/base.css">
-  <link rel="stylesheet" type="text/css" href="../css/pages.css">
+  <link rel="stylesheet" type="text/css" href="../css/pages.css?v=4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/carousel/carousel.css">
 </head>
 <body class="page page-links custom-cursor">
   <h1>LINKS</h1>
@@ -69,14 +70,34 @@
   </svg>
   <a href="https://squircle.goatcounter.com/" target="_blank" rel="noopener noreferrer">Analytics</a> Stats of this webpage<br>
 
-  <h2>Computer</h2>
-  <p>A MacBook Air M2 with 16GB RAM runs in dual boot:</p>
-  <p>MacOS (using ZSH shell, Aerospace window manager, and Homebrew as package manager)</p>
-  <p>Fedora Linux Asahi Remix (using Fish shell, KDE desktop environment, and RPM as package manager).</p>
+  <h2>Devices</h2>
+  <p><b>Main computer:</b> MacBook Air M2 (16GB RAM) in dual boot macOS and Fedora Linux Asahi Remix.</p>
+  <p><b>School laptop:</b> Intel Pentium Silver N6000 (8GB RAM) running Arch Linux with Sway.</p>
+  <p><b>Phone:</b> Google Pixel 10a</p>
+  <p><b>Homelab:</b> Raspberry Pi 5</p>
 
-  <a href="../assets/images/decor/desktop-setup.png" data-fancybox="gallery" class="desktop-preview">
-    <img src="../assets/images/decor/desktop-setup-preview.webp" width="500" alt="Picture of my desktop">
-  </a>
+  <div class="f-carousel devices-carousel" id="devices-carousel">
+    <div class="f-carousel__slide">
+      <a href="../assets/images/devices/macos-setup.png" data-fancybox="devices" data-caption="macOS">
+        <img src="../assets/images/devices/macos-setup-preview.webp" alt="macOS desktop screenshot">
+      </a>
+    </div>
+    <div class="f-carousel__slide">
+      <a href="../assets/images/devices/asahi-setup.png" data-fancybox="devices" data-caption="Fedora Linux Asahi Remix">
+        <img src="../assets/images/devices/asahi-setup-preview.webp" alt="Fedora Linux Asahi Remix desktop screenshot">
+      </a>
+    </div>
+    <div class="f-carousel__slide">
+      <a href="../assets/images/devices/phone-setup.png" data-fancybox="devices" data-caption="Phone">
+        <img src="../assets/images/devices/phone-setup-preview.webp" alt="Phone home screen screenshot">
+      </a>
+    </div>
+    <div class="f-carousel__slide">
+      <a href="../assets/images/devices/desktop-setup.png" data-fancybox="devices" data-caption="Previous KDE desktop">
+        <img src="../assets/images/devices/desktop-setup-preview.webp" alt="Previous desktop screenshot">
+      </a>
+    </div>
+  </div>
 
   <h2>Credits</h2>
 
@@ -104,6 +125,7 @@
   <p>Lightbox by <a href="https://fancyapps.com/fancybox/" target="_blank" rel="noopener noreferrer">Fancybox</a></p>
 
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-  <script src="../js/pages/links.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/carousel/carousel.umd.js"></script>
+  <script src="../js/pages/links.js?v=2"></script>
 </body>
 </html>
